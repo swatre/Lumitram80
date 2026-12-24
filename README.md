@@ -134,7 +134,7 @@ Le processeur réussit les 67 épreuves de zexdoc et les 67 de zexall, avec le n
 
 ## Licence
 
-Lumitram 80 et LA NUÉE sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie.
+Lumitram 80 et LA NUÉE sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
 
 Les bibliothèques utilisées ont leurs propres licences, jointes à chaque version distribuée.
 

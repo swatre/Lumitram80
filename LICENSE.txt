@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-------------------------------------------------------------------------------
-
-Portée de cette licence
-
-Elle couvre l'émulateur Lumitram 80 et le jeu LA NUÉE. Elle ne couvre pas :
-
-- les ROM du TRS-80 et les programmes du commerce, qui restent protégés ;
-- les noms TRS-80 et Radio Shack, cités pour dire quelle machine est imitée :
-  ils appartiennent à leurs propriétaires, avec lesquels ce programme n'a
-  aucun lien ;
-- les bibliothèques utilisées, qui gardent leurs propres licences : voir
-  LICENCES-TIERS.txt et LICENCES-RUST.html, livrés avec le programme.

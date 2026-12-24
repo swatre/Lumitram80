@@ -1,5 +1,6 @@
 ﻿# Écrit dans le dossier $Sortie les licences à joindre au programme :
 #   LICENSE.txt          la nôtre
+#   DROITS.txt           ce qu'elle couvre ou non
 #   LICENCES-TIERS.txt   celles des bibliothèques présentes dans l'exécutable
 #   LICENCES-RUST.html   celle de la bibliothèque standard de Rust
 # S'arrête si le texte d'une licence manque. Dans ce cas, le prendre dans le
@@ -39,6 +40,8 @@ $tout = ($titre + ($blocs -join "`n")) -replace "`n", "`r`n"
 
 New-Item -ItemType Directory -Force $Sortie | Out-Null
 [IO.File]::WriteAllText((Join-Path (Resolve-Path $Sortie) 'LICENCES-TIERS.txt'), $tout, $utf8)
-$notre = [IO.File]::ReadAllText("$PSScriptRoot\..\LICENSE.txt") -replace "`r?`n", "`r`n"
-[IO.File]::WriteAllText((Join-Path (Resolve-Path $Sortie) 'LICENSE.txt'), $notre, $utf8)
+foreach ($nom in 'LICENSE.txt', 'DROITS.txt') {
+    $notre = [IO.File]::ReadAllText("$PSScriptRoot\..\$nom") -replace "`r?`n", "`r`n"
+    [IO.File]::WriteAllText((Join-Path (Resolve-Path $Sortie) $nom), $notre, $utf8)
+}
 Copy-Item "$(rustc --print sysroot)\share\doc\rust\COPYRIGHT-library.html" "$Sortie\LICENCES-RUST.html"
