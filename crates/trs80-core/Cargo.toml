@@ -1,0 +1,10 @@
+[package]
+name = "trs80-core"
+description = "Cœur d'émulation du TRS-80 Model I, sans dépendance système"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

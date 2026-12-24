@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["crates/trs80-core", "crates/trs80-headless", "crates/trs80-media", "crates/trs80-app"]
+
+[workspace.package]
+version = "1.6.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+# L'émulation est trop lente sans optimisation, même pour les tests. Les
+# contrôles de débordement restent actifs en développement.
+[profile.dev.package.trs80-core]
+opt-level = 3
+[profile.test]
+opt-level = 3
+
+# Sans LTO, les petites fonctions du cœur ne sont pas intégrées dans les
+# programmes qui l'utilisent : la vitesse baisse d'environ un tiers.
+[profile.release]
+lto = "fat"
+codegen-units = 1

@@ -1,0 +1,68 @@
+﻿; Installateur de Lumitram 80, émulateur de TRS-80 Model I. Lancer creer.ps1, qui passe Version, Programme et Licences.
+; Ne contient aucune ROM : elles sont protégées, chacun fournit les siennes. Le
+; seul jeu est LA NUÉE, écrite pour ce projet.
+
+#define Nom "Lumitram 80"
+; Noms avant la version 1.5.0, puis avant la 1.6.0.
+#define AncienNom "TRS-80 Model I"
+#define AncienNom2 "Mirage 80"
+
+[Setup]
+; Ne jamais changer AppId : c'est ce qui permet les mises à jour.
+AppId={{7B1E4C52-3D0A-4F57-9C66-80A1B2D41977}
+AppName={#Nom}
+AppVersion={#Version}
+AppVerName={#Nom} {#Version}
+VersionInfoVersion={#Version}
+DefaultDirName={autopf}\Lumitram 80
+DisableDirPage=auto
+DisableProgramGroupPage=yes
+; Pour l'utilisateur courant seulement : pas de droits administrateur.
+PrivilegesRequired=lowest
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+MinVersion=10.0
+OutputDir=..\dist
+OutputBaseFilename=Lumitram80-Setup
+SetupIconFile=..\assets\trs80.ico
+UninstallDisplayIcon={app}\Lumitram80.exe
+Compression=lzma2/max
+SolidCompression=yes
+WizardStyle=modern
+
+[Languages]
+Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
+
+[Tasks]
+Name: "bureau"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+
+[Dirs]
+Name: "{userdocs}\TRS-80\Cassettes"; Flags: uninsneveruninstall
+Name: "{userdocs}\TRS-80\ROM"; Flags: uninsneveruninstall
+
+; Une mise à jour garde le dossier d'installation et retire les anciens noms.
+[InstallDelete]
+Type: files; Name: "{app}\TRS80.exe"
+Type: files; Name: "{app}\Mirage80.exe"
+Type: files; Name: "{autoprograms}\{#AncienNom}.lnk"
+Type: files; Name: "{autodesktop}\{#AncienNom}.lnk"
+Type: files; Name: "{autoprograms}\{#AncienNom2}.lnk"
+Type: files; Name: "{autodesktop}\{#AncienNom2}.lnk"
+
+[Files]
+Source: "{#Programme}"; DestDir: "{app}"; DestName: "Lumitram80.exe"; Flags: ignoreversion
+Source: "LISEZMOI.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Licences}\*"; DestDir: "{app}"; Flags: ignoreversion
+; Une cassette déjà présente n'est ni remplacée ni effacée.
+Source: "..\jeux\nuee\nuee.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
+
+[Icons]
+Name: "{autoprograms}\{#Nom}"; Filename: "{app}\Lumitram80.exe"
+Name: "{autodesktop}\{#Nom}"; Filename: "{app}\Lumitram80.exe"; Tasks: bureau
+
+[Run]
+Filename: "{app}\Lumitram80.exe"; Description: "{cm:LaunchProgram,{#Nom}}"; Flags: nowait postinstall skipifsilent
+
+[UninstallDelete]
+Type: files; Name: "{userappdata}\TRS80\reglages.ini"
+Type: dirifempty; Name: "{userappdata}\TRS80"

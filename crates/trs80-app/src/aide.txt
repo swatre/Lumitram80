@@ -1,0 +1,362 @@
+= Premiers pas
+
+- Allumer la machine
+Cliquer sur le bouton rouge Power, ou taper ENTER.
+
+L'écran affiche MEM SIZE? : taper encore ENTER.
+Peu après, le BASIC répond :
+
+   READY
+   >_
+
+La machine attend vos ordres. Essayez : PRINT 2+2
+
+Un autre clic sur Power éteint la machine. Comme à l'époque,
+le programme en mémoire est alors perdu.
+
+- Lancer un premier jeu
+1. Taper F2 pour voir la liste des cassettes.
+2. Choisir avec les flèches, puis ENTER.
+3. Taper F3, ou cliquer sur PLAY.
+
+La machine s'allume seule, charge la cassette et la lance.
+À la vitesse d'époque, un jeu demande souvent 2 minutes ou
+plus : le temps restant est affiché sous l'image.
+
+Trop long ? F4 accélère la cassette, même en plein chargement.
+
+- Le jeu fourni : LA NUÉE
+Taper F2, choisir NUEE.CAS, ENTER, puis F3. Le chargement
+demande une minute et demie à la vitesse d'époque.
+
+Flèches  se déplacer         P      pause
+Espace   tirer               Échap  abandonner
+
+Des insectes géants attaquent la récolte. Le foin protège le
+canon, mais il s'use. Toucher la reine le fait repousser.
+Un canon de plus est offert à 1500 points.
+
+Garder F8 sur Z80 1.77MHZ, sinon le jeu va trop vite.
+
+- Ce qui se clique sur l'image
+Power          allumer, éteindre
+REC à EJECT    les six touches du magnétophone
+3 boutons      luminosité, couleur, volume
+Écran          double-clic pour agrandir ou réduire
+Bandeau        chaque mot de la ligne du bas
+
+Dans une liste ou dans cette aide, un clic choisit une ligne
+et la molette fait défiler.
+
+Le clavier dessiné est un décor : il faut taper sur le vôtre.
+
+- Arrêter ou recommencer
+Échap          interrompre un programme BASIC (touche BREAK)
+F12            redémarrer la machine
+Power          éteindre
+
+Un jeu en langage machine ignore souvent BREAK : dans ce cas,
+utiliser F12.
+
+F12 et Power effacent la mémoire. Pour garder un programme,
+l'enregistrer d'abord : voir CASSETTES.
+
+= Cassettes
+
+- Choisir une cassette
+F2 ouvre la liste. La machine est en pause pendant ce temps.
+
+Flèches        monter, descendre
+Page haut/bas  aller plus vite
+ENTER          mettre la cassette dans le magnétophone
+Échap          revenir sans rien changer
+
+La cassette est en place, mais pas encore lue : taper F3 ou
+cliquer sur PLAY.
+
+- Charger et lancer
+F3 ou PLAY fait tout : la commande de chargement est tapée à
+votre place, puis le programme est lancé.
+
+Deux étoiles s'affichent en haut à droite. Celle de droite
+clignote tant que la lecture avance.
+
+Si un autre programme tourne déjà, la machine redémarre avant
+de charger.
+
+- Les touches du magnétophone
+REC            enregistrer sur une cassette vierge
+PLAY           charger et lancer, ou reprendre la lecture
+REW            rembobiner, comme F5
+FF             avancer tant que la touche est tenue
+STOP           arrêter la bande
+EJECT          retirer la cassette et ouvrir la liste
+
+- Ajouter des programmes
+Copier les fichiers dans ce dossier, puis taper F2 :
+
+{cassettes}
+
+Fichiers acceptés : .CAS .BAS .CMD .DSK .DMK et .ZIP
+Les sous-dossiers sont lus aussi.
+
+On peut aussi glisser un fichier sur la fenêtre. Il est mis
+dans le magnétophone, sans être copié dans le dossier.
+
+- Enregistrer un programme
+Avec un programme BASIC en mémoire :
+
+1. Cliquer sur REC.
+2. Taper CSAVE"A" puis ENTER.
+3. Attendre READY.
+
+Un nouveau fichier est créé, par exemple PROG-A-01.CAS. Il est
+dans la liste (F2) et n'efface jamais un autre fichier.
+
+Sans REC, rien n'est enregistré : un message le signale.
+
+- Charger à la main
+Comme en 1978, avec une cassette déjà choisie par F2.
+
+Programme BASIC :
+   taper CLOAD et ENTER, cliquer sur PLAY,
+   attendre READY, puis taper RUN
+
+Langage machine :
+   taper SYSTEM et ENTER, puis le nom et ENTER,
+   cliquer sur PLAY, attendre *? puis taper / et ENTER
+
+= Clavier
+
+- Les touches de fonction
+F1   cette aide
+F2   liste des cassettes
+F3   charger et lancer la cassette
+F4   cassette : vitesse d'époque ou rapide
+F5   rembobiner la cassette
+F6   son : marche ou arrêt
+F7   effet de tube cathodique
+F8   processeur : vitesse d'époque ou rapide
+F9   carte mère et ROM
+F10  écran blanc ou vert
+F11  zoom sur l'écran
+F12  redémarrer la machine
+
+- Les touches du TRS-80
+Votre clavier      TRS-80
+ENTER              ENTER
+Échap              BREAK : interrompre
+Début              CLEAR : effacer l'écran
+Retour arrière     flèche gauche : effacer une lettre
+Flèches            flèches
+Majuscule          SHIFT
+
+Majuscule et flèche droite donnent de grandes lettres. CLEAR
+revient aux lettres normales.
+
+- Lettres, chiffres et signes
+Taper normalement : le programme suit votre clavier, AZERTY
+compris. Les lettres s'affichent toujours en majuscules.
+
+Chiffres : avec Majuscule sur un clavier AZERTY, ou avec le
+pavé numérique.
+
+Les accents n'existent pas sur cette machine : taper une
+lettre accentuée ne donne rien.
+
+= Vitesses
+
+- Le processeur
+F8 change la vitesse du processeur.
+
+Z80 1.77MHZ    celle de la vraie machine
+Z80 RAPIDE     aussi vite que possible
+
+La vitesse rapide raccourcit les longs calculs en BASIC. Les
+jeux, eux, deviennent injouables.
+
+Le son est coupé en vitesse rapide.
+
+- La cassette
+F4 change la vitesse de la cassette.
+
+K7 REELLE      500 bits par seconde, comme en 1978
+K7 RAPIDE      quelques secondes par programme
+
+On peut changer en plein chargement. Le son est coupé pendant
+une lecture rapide.
+
+Tant que la bande défile, c'est elle qui donne le rythme :
+F8 ne la rend pas plus rapide.
+
+= Écran et son
+
+- Les trois boutons
+Sous l'écran, de gauche à droite :
+
+Luminosité, couleur, volume.
+
+Clic gauche    augmenter
+Clic droit     diminuer
+Molette        régler la luminosité et le volume
+
+Le bouton du milieu passe du blanc au vert, comme F10.
+
+Les réglages sont gardés pour la prochaine fois.
+
+- Zoom et effet de tube
+F11            agrandir l'écran, ou revoir toute la machine
+Double-clic    la même chose, sur l'écran
+
+F7             lignes et halo du tube, ou image nette
+
+F6             couper ou remettre le son
+
+= Écrire en BASIC
+
+- Un premier programme
+Machine allumée, à l'invite READY, taper ces lignes avec ENTER
+après chacune :
+
+10 INPUT "TON NOM";N$
+20 FOR I=1 TO 5
+30 PRINT "BONJOUR ";N$
+40 NEXT I
+
+Puis taper RUN. Un numéro range la ligne dans le programme ;
+sans numéro, l'ordre est exécuté tout de suite.
+
+- Corriger et relancer
+LIST           afficher le programme
+LIST 20-40     afficher les lignes 20 à 40
+RUN            lancer
+NEW            effacer le programme de la mémoire
+
+Pour corriger une ligne, la retaper avec le même numéro.
+Pour l'effacer, taper son numéro seul, puis ENTER.
+
+Retour arrière efface la dernière lettre tapée.
+Échap interrompt le programme, CONT le reprend.
+
+- Ordres utiles
+PRINT "TEXTE"          afficher
+INPUT A                demander un nombre
+INPUT A$               demander un texte
+IF A>5 THEN 100        choisir
+GOTO 100               aller à la ligne 100
+FOR I=1 TO 9 : NEXT    répéter
+GOSUB 500 : RETURN     sous-programme
+CLS                    effacer l'écran
+RND(6)                 nombre au hasard de 1 à 6
+INKEY$                 touche tapée, sans attendre
+PRINT MEM              mémoire libre
+
+- Dessiner
+L'écran fait 128 points sur 48. Le point 0,0 est en haut à
+gauche.
+
+SET(X,Y)       allumer un point
+RESET(X,Y)     éteindre un point
+PRINT@P,"A"    écrire à la place P, de 0 à 1023
+
+Exemple :
+10 CLS
+20 FOR X=0 TO 127
+30 SET(X,24+20*SIN(X/10))
+40 NEXT X
+
+- Messages d'erreur
+?SN ERROR   faute de frappe dans un ordre
+?UL ERROR   la ligne demandée n'existe pas
+?NF ERROR   NEXT sans FOR
+?RG ERROR   RETURN sans GOSUB
+?TM ERROR   texte et nombre mélangés
+?FC ERROR   valeur impossible
+?OD ERROR   plus de DATA à lire
+?/0 ERROR   division par zéro
+?BS ERROR   numéro trop grand pour un tableau
+?OM ERROR   mémoire pleine
+?OS ERROR   plus de place pour les textes : voir CLEAR 500
+?REDO       INPUT attend un nombre : recommencer
+
+- Écrire avec le Bloc-notes
+On peut écrire un programme sous Windows, en texte simple,
+avec un numéro devant chaque ligne et sans accents.
+
+L'enregistrer dans le dossier des cassettes avec un nom en
+.BAS, par exemple JEU.BAS, puis le choisir avec F2.
+
+Dans le Bloc-notes, choisir le type "Tous les fichiers" :
+sinon le fichier s'appelle JEU.BAS.TXT et n'est pas dans la
+liste.
+
+= ROM et dossiers
+
+- Les deux ROM
+Lumitram 80 imite un TRS-80. Il lui faut les deux ROM de cette
+machine, celles du BASIC Level II :
+
+ROM 1, ou A    8 Ko, support Z33
+ROM 2, ou B    4 Ko, support Z34
+
+Elles sont protégées par le droit d'auteur et ne sont pas
+fournies. Sans elles, la machine ne démarre pas.
+
+F9 montre la carte mère. Cliquer sur un support pour choisir
+un fichier, ou glisser les fichiers sur la fenêtre.
+
+- Où sont les dossiers
+Cassettes :
+{cassettes}
+
+ROM :
+{rom}
+
+Ils peuvent être sauvegardés ou copiés comme tout dossier de
+Windows. Désinstaller le programme ne les efface pas.
+
+= En cas de problème
+
+- Le clavier ne répond pas
+La machine est-elle allumée ? Le voyant de Power doit être
+rouge vif.
+
+Pendant un chargement, le clavier attend : c'est normal.
+
+Si un programme est bloqué, essayer Échap, puis F12.
+
+Cliquer sur la fenêtre si un autre programme de Windows est
+devant.
+
+- Le chargement ne finit pas
+Regarder le temps restant sous l'image : à la vitesse
+d'époque, un gros programme demande 4 minutes.
+
+F4 accélère la lecture.
+
+ERREUR DE CHARGEMENT, ou un C à la place de l'étoile : le
+fichier est peut-être abîmé. Essayer F12, puis F3.
+
+Certains programmes demandent un lecteur de disquettes, que
+cette machine n'a pas : ils se chargent, puis s'arrêtent.
+
+- Il n'y a pas de son
+Le mot SON doit être clair dans le bandeau : taper F6.
+
+Monter le volume avec le bouton de droite, sous l'écran.
+
+Le son est coupé en vitesse rapide : F8 doit indiquer
+Z80 1.77MHZ.
+
+Beaucoup de programmes sont muets : le TRS-80 n'avait pas de
+haut-parleur. Les jeux sonores utilisent la prise cassette.
+
+- La fenêtre s'ouvre puis se ferme
+Certains antivirus essaient d'abord un programme inconnu à
+l'abri : une première fenêtre s'ouvre et se ferme, puis la
+vraie apparaît, jusqu'à 30 secondes plus tard.
+
+Attendre la seconde fenêtre avant de cliquer.
+
+Pour éviter cette attente, on peut ajouter LUMITRAM80.EXE aux
+exceptions de l'antivirus.

@@ -1,0 +1,13 @@
+/target/
+/dist/
+*.sym
+__pycache__/
+
+# Jamais de ROM ni de programme protégé dans ce dépôt.
+/roms/
+/ROM/
+/Cassettes/
+*.rom
+*.bin
+*.cas
+!/jeux/**/*.cas

@@ -1,0 +1,63 @@
+﻿LUMITRAM 80
+
+Ce programme est un émulateur : il imite un TRS-80 Model I Level II de 1978,
+avec 48 Ko de mémoire et un magnétophone à cassettes.
+
+
+CE QU'IL FAUT FOURNIR
+
+Le programme ne contient pas les ROM du TRS-80 : elles sont protégées par le
+droit d'auteur. Sans elles, la machine ne démarre pas. Il en faut deux, celles
+du BASIC Level II :
+
+  ROM 1 (ou ROM A), 8 Ko, support Z33
+  ROM 2 (ou ROM B), 4 Ko, support Z34
+
+Un fichier unique de 12 Ko qui contient les deux convient aussi. Le nom des
+fichiers est libre : le programme les reconnaît à leur contenu.
+
+Au premier lancement, la carte mère s'affiche avec ses deux supports vides.
+Cliquez sur un support pour choisir le fichier, ou glissez les fichiers sur la
+fenêtre. Ils sont copiés dans le dossier ROM : ce n'est à faire qu'une fois.
+
+
+LES CASSETTES
+
+Un jeu original est fourni : LA NUÉE. Défendez la récolte contre des insectes
+géants. Une fois les ROM en place : F2, choisir NUEE.CAS, ENTER, puis F3. La
+touche F1 explique les règles.
+
+Pour ajouter les vôtres, déposez les fichiers (.cas, .bas, .cmd, .dsk, .zip)
+dans le dossier Cassettes, puis choisissez-les avec F2.
+
+
+OÙ SONT LES DOSSIERS
+
+  Version installée : Documents\TRS-80\ROM et Documents\TRS-80\Cassettes
+  Version portable  : à côté de Lumitram80.exe
+
+
+L'ESSENTIEL
+
+  Power ou ENTER     allumer ; répondre ENTER à MEM SIZE?
+  F1                 aide complète à l'écran
+  F2                 liste des cassettes
+  F3 ou PLAY         charger et lancer la cassette
+  F4                 bande à la vitesse d'époque ou rapide
+  F8                 processeur à 1,77 MHz ou rapide
+  F9                 carte mère et ROM
+  REC                enregistrer : cliquer sur REC, puis taper CSAVE"A"
+  Échap              touche BREAK
+
+
+LICENCE
+
+Ce programme et le jeu LA NUÉE sont gratuits, sous licence MIT : vous pouvez
+les utiliser, les copier, les modifier et les redistribuer, à condition de
+garder le fichier LICENSE.txt. Ils sont fournis sans garantie.
+
+Les bibliothèques utilisées ont leurs propres licences : LICENCES-TIERS.txt et
+LICENCES-RUST.html.
+
+TRS-80 et Radio Shack sont des marques de leurs propriétaires. Ce programme
+n'a aucun lien avec eux.
