@@ -17,7 +17,8 @@ VIDEO   EQU 3C00H
 KEYS    EQU 3840H           ; rangee des fleches et de la barre d'espace
 KEYP    EQU 3804H           ; rangee de la touche P
 BUF     EQU 7000H           ; image en preparation, 16 rangees de 64
-HAYB    EQU 7480H           ; le foin, 2 rangees de 64
+HAYNEW  EQU 7400H           ; le foin intact, 2 rangees de 64
+HAYB    EQU 7480H           ; le foin, abime pendant le jeu
 STACK   EQU 7FF0H
 
 TICKS   EQU 185             ; passages par image, soit 28 images par seconde
@@ -79,6 +80,7 @@ START:  di
         ld (FLAP),a
         call TABLES
         call SHAPES
+        call MAKEHAY
         call SHOWALL
 
 ; ======================================================================
@@ -142,7 +144,7 @@ NEWWAVE: ld sp,STACK
         inc a
         ld (WAVE),a
         call SETWAVE
-        call MAKEHAY
+        call GROW
         call SHOWALL
         call COMPOSE
         ld hl,BUF+11*64+27
@@ -376,7 +378,7 @@ HITQUEEN: ld a,(QON)
         ld (MSGX),a
         ld a,30
         ld (MSGT),a
-        call MAKEHAY            ; la recompense : le foin repousse
+        call GROW               ; la recompense : le foin repousse
         ld bc,0200H
         call SCOREUP
         ld hl,XBONUS
@@ -1082,7 +1084,18 @@ SETWAVE: xor a
         djnz .cell
         jp EXTENT
 
-; Quatre meules, dessinees point par point.
+; Le foin repousse, assez vite pour ne pas figer l'image.
+GROW:   ld hl,HAYNEW
+        ld de,HAYB
+        ld bc,128
+.l:
+        COPY16
+        ld a,b
+        or c
+        jr nz,.l
+        ret
+
+; Quatre meules, dessinees point par point : trop lent pendant une partie.
 MAKEHAY: ld hl,HAYB
         ld de,HAYB+1
         ld bc,127
@@ -1120,6 +1133,10 @@ MAKEHAY: ld hl,HAYB
         ld a,b
         cp HAYTOP+6
         jr nz,.line
+        ld hl,HAYB
+        ld de,HAYNEW
+        ld bc,128
+        ldir
         ret
 
 ; B ligne, C colonne -> HL cellule du foin, A masque. Garde BC.

@@ -53,8 +53,9 @@ Type: files; Name: "{autodesktop}\{#AncienNom2}.lnk"
 Source: "{#Programme}"; DestDir: "{app}"; DestName: "Lumitram80.exe"; Flags: ignoreversion
 Source: "LISEZMOI.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Licences}\*"; DestDir: "{app}"; Flags: ignoreversion
-; Une cassette déjà présente n'est ni remplacée ni effacée.
-Source: "..\jeux\nuee\nuee.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
+; Une cassette déjà présente n'est ni remplacée ni effacée, sauf une ancienne
+; version de LA NUÉE : voir NueeARemplacer.
+Source: "..\jeux\nuee\nuee.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: uninsneveruninstall; Check: NueeAInstaller
 
 [Icons]
 Name: "{autoprograms}\{#Nom}"; Filename: "{app}\Lumitram80.exe"
@@ -66,3 +67,19 @@ Filename: "{app}\Lumitram80.exe"; Description: "{cm:LaunchProgram,{#Nom}}"; Flag
 [UninstallDelete]
 Type: files; Name: "{userappdata}\TRS80\reglages.ini"
 Type: dirifempty; Name: "{userappdata}\TRS80"
+
+[Code]
+{ Empreintes de LA NUÉE dans les versions passées : en ajouter une à chaque
+  changement du jeu. Un fichier inconnu appartient à l'utilisateur. }
+function NueeARemplacer(Fichier: String): Boolean;
+begin
+  Result := GetSHA256OfFile(Fichier) = 'b6d38c893320a17334c79302d1cdfd67ab85ee8dea64c2c55f4aaab2c4c2bfe9'; { 1.4.0 à 1.6.0 }
+end;
+
+function NueeAInstaller: Boolean;
+var
+  Fichier: String;
+begin
+  Fichier := ExpandConstant('{userdocs}\TRS-80\Cassettes\nuee.cas');
+  Result := not FileExists(Fichier) or NueeARemplacer(Fichier);
+end;

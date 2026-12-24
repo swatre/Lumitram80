@@ -38,6 +38,8 @@ struct Program {
     speaker: Option<Speaker>,
     mouse: (f32, f32),
     last: Instant,
+    /// Heure prévue de la prochaine image.
+    next: Instant,
     /// Choix de fichiers en cours, dans un autre fil.
     dialog: Option<Receiver<Vec<PathBuf>>>,
     error: Option<String>,
@@ -56,11 +58,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         speaker: None,
         mouse: (0.0, 0.0),
         last: Instant::now(),
+        next: Instant::now(),
         dialog: None,
         error: None,
     };
     EventLoop::new()?.run_app(&mut program)?;
     program.error.map_or(Ok(()), |error| Err(error.into()))
+}
+
+/// Heure de l'image suivante. Elle ne dépend pas du retard de celle-ci : ajouté
+/// à chaque fois, il ferait 58,7 images par seconde au lieu de 60. Après une
+/// longue interruption, les images perdues ne sont pas rattrapées.
+fn next_frame(planned: Instant, now: Instant) -> Instant {
+    let next = planned + FRAME;
+    if next > now {
+        next
+    } else {
+        now + FRAME
+    }
 }
 
 /// `trs80 [FICHIER] [--tape-dir DOSSIER] [--rom-dir DOSSIER]`
@@ -321,9 +336,10 @@ impl ApplicationHandler for Program {
 
     fn about_to_wait(&mut self, events: &ActiveEventLoop) {
         let now = Instant::now();
-        let elapsed = now - self.last;
-        if elapsed >= FRAME {
+        if now >= self.next {
+            let elapsed = now - self.last;
             self.last = now;
+            self.next = next_frame(self.next, now);
             self.poll_dialog();
             if let Some(request) = self.app.take_request() {
                 self.serve(request);
@@ -339,6 +355,26 @@ impl ApplicationHandler for Program {
                 }
             }
         }
-        events.set_control_flow(ControlFlow::WaitUntil(self.last + FRAME));
+        events.set_control_flow(ControlFlow::WaitUntil(self.next));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn late_frames_do_not_slow_the_rhythm() {
+        let start = Instant::now();
+        let late = Duration::from_micros(400);
+        let mut next = start;
+        for _ in 0..600 {
+            next = next_frame(next, next + late);
+        }
+        assert_eq!(next, start + FRAME * 600);
+
+        // Fenêtre bloquée une seconde : le rythme repart, sans rafale.
+        let now = next + Duration::from_secs(1);
+        assert_eq!(next_frame(next, now), now + FRAME);
     }
 }
