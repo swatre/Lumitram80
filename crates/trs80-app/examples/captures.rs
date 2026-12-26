@@ -81,6 +81,15 @@ fn main() -> Result<(), Box<dyn Error>> {
         cargo.capture(&format!("cale_{step:03}"), View::new(720, 560, true))?;
     }
 
+    // Le hérisson, joué de même.
+    let mut hedgehog = studio(&roms);
+    hedgehog.load("frotte/frotte.cas");
+    hedgehog.run(145.0);
+    for step in 0..180 {
+        hedgehog.run(4.0 * FRAME);
+        hedgehog.capture(&format!("frotte_{step:03}"), View::new(720, 560, true))?;
+    }
+
     // Le jeu d'échecs, joué lui aussi par sa démonstration.
     let mut chess = studio(&roms);
     chess.load("echecs/rang.cas");

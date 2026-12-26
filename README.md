@@ -18,7 +18,7 @@ On allume avec le bouton Power, on glisse une cassette dans le magnétophone, on
 - **L'écran :** effet de tube cathodique, blanc ou vert, avec un zoom.
 - **Le clavier :** AZERTY pris en charge, chaque touche donne le caractère attendu.
 - **Une aide complète** à l'écran, en français, avec la touche `F1`.
-- **Trois jeux originaux offerts :** LA NUÉE, FOND DE CALE et DERNIER RANG, un jeu d'échecs.
+- **Quatre jeux originaux offerts :** LA NUÉE, FOND DE CALE, QUI S'Y FROTTE et DERNIER RANG, un jeu d'échecs.
 
 | Écrire en BASIC | Dessiner, en phosphore vert |
 |---|---|
@@ -116,6 +116,16 @@ Ce jeu a aussi été écrit pour ce projet, en assembleur Z80, pour 16 Ko. Lui n
 
 Lancer : `F2`, `CALE.CAS`, `ENTER`, `F3`. Flèches gauche et droite pour déplacer, haut pour tourner, bas pour descendre, `Espace` pour lâcher, `P` pour la pause, `M` pour la musique, `Échap` pour abandonner.
 
+## QUI S'Y FROTTE
+
+![Une partie de QUI S'Y FROTTE : un hérisson ramasse des graines dans un labyrinthe de haies, poursuivi par quatre bêtes](docs/images/frotte.gif)
+
+Un hérisson ramasse les graines d'un jardin de haies. Quatre bêtes le poursuivent, chacune à sa façon : le renard fonce droit sur lui, la fouine lui coupe la route, le blaireau le prend à revers et le matou se ravise au dernier moment. Une châtaigne lui hérisse les piquants : pendant quelques secondes, ce sont les bêtes qui fuient. Un passage sous la haie mène d'un bord à l'autre, et les bêtes y peinent.
+
+C'est un jeu de poursuite dans l'esprit des salles de 1980, avec ses propres personnages, son labyrinthe et sa musique. Il est écrit en assembleur Z80 et tourne à la vitesse d'origine, 1,77 MHz, sur un Model I de 16 Ko. Il n'a pas encore été essayé sur une vraie machine.
+
+Lancer : `F2`, `FROTTE.CAS`, `ENTER`, `F3`. Flèches pour se diriger, `P` pour la pause, `M` pour le bruit de fond, `Échap` pour abandonner.
+
 ## DERNIER RANG
 
 ![Une partie de DERNIER RANG : l'échiquier, les derniers coups et la réflexion de la machine](docs/images/rang.gif)
@@ -128,7 +138,7 @@ Lancer : `F2`, `RANG.CAS`, `ENTER`, `F3`. Choisir une pièce puis sa case avec l
 
 Il demande 48 Ko. Il n'a pas été essayé sur une vraie machine, où il jouerait bien plus faiblement.
 
-Les trois jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
+Les quatre jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
 
 ## Limites connues
 
@@ -151,17 +161,17 @@ cargo run --release -p trs80-app
 | `crates/trs80-media` | Lecture et conversion des fichiers de programmes |
 | `crates/trs80-app` | La fenêtre, l'image et l'aide |
 | `crates/trs80-headless` | Version texte, pour les essais |
-| `jeux` | LA NUÉE, FOND DE CALE, DERNIER RANG et leur assembleur |
+| `jeux` | LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, DERNIER RANG et leur assembleur |
 | `installer` | Fabrication des fichiers à distribuer |
 
 Le processeur réussit les 67 épreuves de zexdoc et les 67 de zexall, avec le nombre de cycles exact. `cargo test` vérifie le cœur de l'émulateur. Les essais qui demandent les ROM ou des programmes protégés ne sont pas publiés.
 
 ## Licence
 
-Lumitram 80, LA NUÉE, FOND DE CALE et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
+Lumitram 80, LA NUÉE, FOND DE CALE, QUI S'Y FROTTE et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
 
 Les bibliothèques utilisées ont leurs propres licences, jointes à chaque version distribuée.
 
-L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les trois jeux ont été écrits avec l'aide de Claude.
+L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les quatre jeux ont été écrits avec l'aide de Claude.
 
 TRS-80 et Radio Shack sont des marques de leurs propriétaires. Ces noms ne servent ici qu'à dire quelle machine est imitée. Lumitram 80 est un projet indépendant, sans lien avec eux ni approuvé par eux.

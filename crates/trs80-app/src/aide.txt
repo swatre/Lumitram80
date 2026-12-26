@@ -52,6 +52,18 @@ de poids d'un côté, et les colis glissent vers ce côté.
 Arrimer un rang quand le navire est à plat compte double.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
+- Un jeu fourni : QUI S'Y FROTTE
+Taper F2, choisir FROTTE.CAS, ENTER, puis F3.
+
+Flèches   se diriger         P      pause
+M         bruit de fond      Échap  abandonner
+
+Le hérisson doit ramasser toutes les graines du jardin. Après
+une châtaigne, il pique : les bêtes fuient et valent 200, puis
+400, 800 et 1600 points. Le passage du milieu mène d'un bord à
+l'autre. Une vie de plus est offerte à 10000 points.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
 - Un jeu fourni : DERNIER RANG
 Taper F2, choisir RANG.CAS, ENTER, puis F3.
 
