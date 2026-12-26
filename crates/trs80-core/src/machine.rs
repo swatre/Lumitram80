@@ -16,6 +16,13 @@ const KEYBOARD_BASE: u16 = 0x3800;
 const VIDEO_BASE: u16 = 0x3C00;
 const RAM_BASE: u16 = 0x4000;
 const CASSETTE_PORT: u8 = 0xFF;
+/// Port libre sur le Model I. Un programme y écrit `FAST_REQUEST` pour demander
+/// un processeur plus rapide, toute autre valeur pour y renoncer. Pendant la
+/// demande, le port donne l'heure en dixièmes de seconde.
+const SPEED_PORT: u8 = 0xFE;
+const FAST_REQUEST: u8 = 0x4C;
+/// Ce que rend un port sans rien derrière.
+const NO_CLOCK: u8 = 0xFF;
 
 /// Tout ce que le processeur voit à travers son bus.
 struct Hardware {
@@ -26,6 +33,8 @@ struct Hardware {
     keyboard: Keyboard,
     tape: Tape,
     audio: Option<Audio>,
+    fast: bool,
+    clock: u8,
 }
 
 impl Hardware {
@@ -62,14 +71,17 @@ impl Bus for Hardware {
     }
 
     fn input(&mut self, port: u16) -> u8 {
-        if port as u8 == CASSETTE_PORT && !self.tape.latch() {
-            0x7F
-        } else {
-            0xFF
+        match port as u8 {
+            CASSETTE_PORT if !self.tape.latch() => 0x7F,
+            SPEED_PORT if self.fast => self.clock,
+            _ => 0xFF,
         }
     }
 
     fn output(&mut self, port: u16, value: u8, now: u64) {
+        if port as u8 == SPEED_PORT {
+            self.fast = value == FAST_REQUEST;
+        }
         if port as u8 != CASSETTE_PORT {
             return;
         }
@@ -99,6 +111,8 @@ impl Trs80 {
                 keyboard: Keyboard::default(),
                 tape: Tape::default(),
                 audio: None,
+                fast: false,
+                clock: NO_CLOCK,
             },
         }
     }
@@ -117,6 +131,7 @@ impl Trs80 {
         self.hw.ram.fill(0);
         self.hw.video.fill(0x20);
         self.hw.wide = false;
+        self.hw.fast = false;
         self.hw.keyboard.reset();
         self.hw.tape.stop();
         if let Some(audio) = &mut self.hw.audio {
@@ -138,6 +153,17 @@ impl Trs80 {
             audio.advance(self.cpu.cycles);
         }
         self.hw.keyboard.pump(self.cpu.cycles);
+    }
+
+    /// Le programme demande un processeur plus rapide. Le suivre est facultatif.
+    pub fn wants_speed(&self) -> bool {
+        self.hw.fast
+    }
+
+    /// Heure réelle en dixièmes de seconde, de 0 à 249 puis de nouveau 0. Sans
+    /// elle, un programme lit 255 et doit se passer d'horloge.
+    pub fn set_clock(&mut self, tenths: u8) {
+        self.hw.clock = tenths;
     }
 
     /// Cycles écoulés depuis la création, `reset` compris.

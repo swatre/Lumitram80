@@ -25,6 +25,8 @@ for case in KNOWN.replace("\n", "|").split("|"):
 
 labels = Assembler().assemble("ORG 5000h\nA1: jr .x\n.x: dw A1,.x\nREPT 2\n nop\nENDR\nGFX \"X......X\"")
 assert bytes(labels.values()).hex() == "1800" + "0050" + "0250" + "0000" + "81"
+semi = Assembler().assemble('SEMI "X..X","XX..","...X"')
+assert bytes(semi.values()).hex() == "8da2"
 tape = cassette({0x5000: 1, 0x5001: 2}, 0x5000, "ab")
 assert tape[256:] == b"\xA5\x55AB    \x3C\x02\x00\x50\x01\x02\x53\x78\x00\x50"
 print("assembleur : tout est juste")

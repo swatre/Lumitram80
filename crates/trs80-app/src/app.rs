@@ -227,6 +227,7 @@ impl App {
             self.budget += elapsed * f64::from(CLOCK_HZ);
             // La dernière instruction dépasse un peu : c'est à rendre ensuite.
             let start = self.machine.cycles();
+            self.machine.set_clock((self.warm * 10.0 % 250.0) as u8);
             self.machine.run(self.budget as u32);
             self.budget -= (self.machine.cycles() - start) as f64;
             self.run_fast(turbo);
@@ -247,12 +248,12 @@ impl App {
 
     /// Tant que la bande défile, c'est elle qui donne le rythme : un processeur
     /// plus rapide ne saurait plus la lire. Le chargement automatique, lui, tape
-    /// au rythme de la ROM.
+    /// au rythme de la ROM. Un programme peut demander la vitesse lui-même.
     fn is_fast(&self) -> bool {
         if self.tape_running() {
             self.settings.fast_tape
         } else {
-            self.settings.fast_cpu && self.loading.is_none()
+            (self.settings.fast_cpu || self.machine.wants_speed()) && self.loading.is_none()
         }
     }
 

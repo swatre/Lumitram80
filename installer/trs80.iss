@@ -1,6 +1,6 @@
 ﻿; Installateur de Lumitram 80, émulateur de TRS-80 Model I. Lancer creer.ps1, qui passe Version, Programme et Licences.
-; Ne contient aucune ROM : elles sont protégées, chacun fournit les siennes. Le
-; seul jeu est LA NUÉE, écrite pour ce projet.
+; Ne contient aucune ROM : elles sont protégées, chacun fournit les siennes. Les
+; seuls jeux sont LA NUÉE, FOND DE CALE et DERNIER RANG, écrits pour ce projet.
 
 #define Nom "Lumitram 80"
 ; Noms avant la version 1.5.0, puis avant la 1.6.0.
@@ -56,6 +56,8 @@ Source: "{#Licences}\*"; DestDir: "{app}"; Flags: ignoreversion
 ; Une cassette déjà présente n'est ni remplacée ni effacée, sauf une ancienne
 ; version de LA NUÉE : voir NueeARemplacer.
 Source: "..\jeux\nuee\nuee.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: uninsneveruninstall; Check: NueeAInstaller
+Source: "..\jeux\cale\cale.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "..\jeux\echecs\rang.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
 
 [Icons]
 Name: "{autoprograms}\{#Nom}"; Filename: "{app}\Lumitram80.exe"
@@ -72,8 +74,12 @@ Type: dirifempty; Name: "{userappdata}\TRS80"
 { Empreintes de LA NUÉE dans les versions passées : en ajouter une à chaque
   changement du jeu. Un fichier inconnu appartient à l'utilisateur. }
 function NueeARemplacer(Fichier: String): Boolean;
+var
+  Empreinte: String;
 begin
-  Result := GetSHA256OfFile(Fichier) = 'b6d38c893320a17334c79302d1cdfd67ab85ee8dea64c2c55f4aaab2c4c2bfe9'; { 1.4.0 à 1.6.0 }
+  Empreinte := GetSHA256OfFile(Fichier);
+  Result := (Empreinte = 'b6d38c893320a17334c79302d1cdfd67ab85ee8dea64c2c55f4aaab2c4c2bfe9') { 1.4.0 à 1.6.0 }
+    or (Empreinte = '4c2c605b7573a924d3b8c480035c6912549d1257d60b04ea48548709dcf9f2aa'); { 1.6.1 }
 end;
 
 function NueeAInstaller: Boolean;

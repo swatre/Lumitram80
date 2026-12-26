@@ -48,15 +48,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
 
     let mut game = studio(&roms);
-    let tape = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../jeux/nuee/nuee.cas");
-    game.app.perform(Action::TapeSpeed);
-    game.app.insert_file(&tape);
-    game.app.perform(Action::Load);
-    while game.app.is_loading() {
-        game.run(0.1);
-    }
-    game.app.perform(Action::TapeSpeed);
-    game.run(3.0);
+    game.load("nuee/nuee.cas");
     game.press(PcKey::Char(' '), KeyCode::Space, 0.5);
     game.run(2.0);
     game.app
@@ -78,6 +70,24 @@ fn main() -> Result<(), Box<dyn Error>> {
         if step == 45 {
             game.capture("accueil", large)?;
         }
+    }
+
+    // Le second jeu, joué par sa démonstration, qui commence après 2 minutes.
+    let mut cargo = studio(&roms);
+    cargo.load("cale/cale.cas");
+    cargo.run(145.0);
+    for step in 0..180 {
+        cargo.run(4.0 * FRAME);
+        cargo.capture(&format!("cale_{step:03}"), View::new(720, 560, true))?;
+    }
+
+    // Le jeu d'échecs, joué lui aussi par sa démonstration.
+    let mut chess = studio(&roms);
+    chess.load("echecs/rang.cas");
+    chess.run(150.0);
+    for step in 0..60 {
+        chess.run(20.0 * FRAME);
+        chess.capture(&format!("rang_{step:03}"), View::new(720, 560, true))?;
     }
 
     let mut basic = studio(&roms);
@@ -114,6 +124,19 @@ impl Studio {
         for _ in 0..(seconds / FRAME).round() as usize {
             self.app.advance(FRAME, Duration::from_millis(11));
         }
+    }
+
+    /// Charge un jeu écrit pour ce projet, jusqu'à son titre.
+    fn load(&mut self, tape: &str) {
+        let games = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../jeux");
+        self.app.perform(Action::TapeSpeed);
+        self.app.insert_file(&games.join(tape));
+        self.app.perform(Action::Load);
+        while self.app.is_loading() {
+            self.run(0.1);
+        }
+        self.app.perform(Action::TapeSpeed);
+        self.run(3.0);
     }
 
     fn press(&mut self, key: PcKey, code: KeyCode, seconds: f64) {

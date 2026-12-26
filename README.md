@@ -18,7 +18,7 @@ On allume avec le bouton Power, on glisse une cassette dans le magnétophone, on
 - **L'écran :** effet de tube cathodique, blanc ou vert, avec un zoom.
 - **Le clavier :** AZERTY pris en charge, chaque touche donne le caractère attendu.
 - **Une aide complète** à l'écran, en français, avec la touche `F1`.
-- **Un jeu original offert :** LA NUÉE.
+- **Trois jeux originaux offerts :** LA NUÉE, FOND DE CALE et DERNIER RANG, un jeu d'échecs.
 
 | Écrire en BASIC | Dessiner, en phosphore vert |
 |---|---|
@@ -106,6 +106,30 @@ LA NUÉE a été écrite pour ce projet, en assembleur Z80. La cassette fait 5 K
 
 Lancer : `F2`, `NUEE.CAS`, `ENTER`, `F3`. Flèches pour se déplacer, `Espace` pour tirer, `P` pour la pause, `Échap` pour abandonner.
 
+## FOND DE CALE
+
+![Une partie de FOND DE CALE : une grue empile des colis dans la cale d'un navire](docs/images/cale.gif)
+
+Une grue charge un navire. Un rang complet est arrimé et disparaît ; huit rangs font un voyage, et le suivant va plus vite. Mais le poids compte : si le chargement penche trop, les colis glissent vers le côté lourd. Un rang arrimé quand le navire est à plat rapporte le double.
+
+Ce jeu a aussi été écrit pour ce projet, en assembleur Z80, pour 16 Ko. Lui non plus n'a pas encore été essayé sur une vraie machine.
+
+Lancer : `F2`, `CALE.CAS`, `ENTER`, `F3`. Flèches gauche et droite pour déplacer, haut pour tourner, bas pour descendre, `Espace` pour lâcher, `P` pour la pause, `M` pour la musique, `Échap` pour abandonner.
+
+## DERNIER RANG
+
+![Une partie de DERNIER RANG : l'échiquier, les derniers coups et la réflexion de la machine](docs/images/rang.gif)
+
+Un jeu d'échecs complet, écrit pour ce projet en assembleur Z80 : roque, prise en passant, promotion au choix, nulles par répétition, par les 50 coups ou par manque de matériel.
+
+Sept niveaux : deux faciles, puis 2, 5, 15, 30 ou 60 secondes de réflexion au plus par coup. **La durée est la même sur tous les PC :** le jeu demande à Lumitram 80 d'accélérer le processeur pendant qu'il réfléchit, et lui seul. Un PC plus rapide n'attend pas moins, il joue mieux.
+
+Lancer : `F2`, `RANG.CAS`, `ENTER`, `F3`. Choisir une pièce puis sa case avec les flèches et `ENTER`, ou au clavier : `E2` `ENTER` `E4` `ENTER`. `I` donne une idée, `R` reprend un coup, `J` fait jouer la machine à votre place, `T` tourne l'échiquier, `N` change de niveau. Pendant la réflexion, `J` fait jouer tout de suite. `Échap`, deux fois, pour abandonner.
+
+Il demande 48 Ko. Il n'a pas été essayé sur une vraie machine, où il jouerait bien plus faiblement.
+
+Les trois jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
+
 ## Limites connues
 
 - Windows seulement, interface en français seulement.
@@ -127,17 +151,17 @@ cargo run --release -p trs80-app
 | `crates/trs80-media` | Lecture et conversion des fichiers de programmes |
 | `crates/trs80-app` | La fenêtre, l'image et l'aide |
 | `crates/trs80-headless` | Version texte, pour les essais |
-| `jeux` | LA NUÉE et son assembleur |
+| `jeux` | LA NUÉE, FOND DE CALE, DERNIER RANG et leur assembleur |
 | `installer` | Fabrication des fichiers à distribuer |
 
 Le processeur réussit les 67 épreuves de zexdoc et les 67 de zexall, avec le nombre de cycles exact. `cargo test` vérifie le cœur de l'émulateur. Les essais qui demandent les ROM ou des programmes protégés ne sont pas publiés.
 
 ## Licence
 
-Lumitram 80 et LA NUÉE sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
+Lumitram 80, LA NUÉE, FOND DE CALE et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
 
 Les bibliothèques utilisées ont leurs propres licences, jointes à chaque version distribuée.
 
-L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et LA NUÉE ont été écrits avec l'aide de Claude.
+L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les trois jeux ont été écrits avec l'aide de Claude.
 
 TRS-80 et Radio Shack sont des marques de leurs propriétaires. Ces noms ne servent ici qu'à dire quelle machine est imitée. Lumitram 80 est un projet indépendant, sans lien avec eux ni approuvé par eux.

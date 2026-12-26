@@ -1817,7 +1817,7 @@ checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
 
 [[package]]
 name = "trs80-app"
-version = "1.6.1"
+version = "1.8.0"
 dependencies = [
  "cpal",
  "dirs",
@@ -1832,11 +1832,11 @@ dependencies = [
 
 [[package]]
 name = "trs80-core"
-version = "1.6.1"
+version = "1.8.0"
 
 [[package]]
 name = "trs80-headless"
-version = "1.6.1"
+version = "1.8.0"
 dependencies = [
  "trs80-core",
  "trs80-media",
@@ -1844,7 +1844,7 @@ dependencies = [
 
 [[package]]
 name = "trs80-media"
-version = "1.6.1"
+version = "1.8.0"
 dependencies = [
  "trs80-core",
  "zip",

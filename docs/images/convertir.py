@@ -17,12 +17,13 @@ def main():
         with Image.open(source / f"{nom}.png") as image:
             image.save(SORTIE / f"{nom}.jpg", quality=88, optimize=True, subsampling=0)
 
-    # L'écran seul, en gris : le jeu n'a pas d'autre couleur.
-    vues = []
-    for fichier in sorted(source.glob("jeu_*.png")):
-        with Image.open(fichier) as image:
-            vues.append(image.crop((82, 60, 636, 476)).convert("L").quantize(24))
-    vues[0].save(SORTIE / "nuee.gif", save_all=True, append_images=vues[1:], duration=67, loop=0, optimize=True)
+    # L'écran seul, en gris : les jeux n'ont pas d'autre couleur.
+    for prefixe, nom, duree in (("jeu", "nuee", 67), ("cale", "cale", 67), ("rang", "rang", 333)):
+        vues = []
+        for fichier in sorted(source.glob(f"{prefixe}_*.png")):
+            with Image.open(fichier) as image:
+                vues.append(image.crop((82, 60, 636, 476)).convert("L").quantize(24))
+        vues[0].save(SORTIE / f"{nom}.gif", save_all=True, append_images=vues[1:], duration=duree, loop=0, optimize=True)
 
 
 if __name__ == "__main__":

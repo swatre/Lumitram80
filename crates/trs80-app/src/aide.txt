@@ -25,7 +25,7 @@ plus : le temps restant est affiché sous l'image.
 
 Trop long ? F4 accélère la cassette, même en plein chargement.
 
-- Le jeu fourni : LA NUÉE
+- Un jeu fourni : LA NUÉE
 Taper F2, choisir NUEE.CAS, ENTER, puis F3. Le chargement
 demande une minute et demie à la vitesse d'époque.
 
@@ -37,6 +37,33 @@ canon, mais il s'use. Toucher la reine le fait repousser.
 Un canon de plus est offert à 1500 points.
 
 Garder F8 sur Z80 1.77MHZ, sinon le jeu va trop vite.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
+- Un jeu fourni : FOND DE CALE
+Taper F2, choisir CALE.CAS, ENTER, puis F3.
+
+Gauche, droite  déplacer     Haut    tourner
+Bas             descendre    Espace  lâcher
+P               pause        M       musique
+Échap           abandonner
+
+Un rang complet est arrimé : huit rangs font un voyage. Trop
+de poids d'un côté, et les colis glissent vers ce côté.
+Arrimer un rang quand le navire est à plat compte double.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
+- Un jeu fourni : DERNIER RANG
+Taper F2, choisir RANG.CAS, ENTER, puis F3.
+
+Un jeu d'échecs, en sept niveaux. La machine réfléchit au plus
+le temps indiqué, le même sur tous les PC. Laisser F8 sur Z80
+1.77MHZ : le jeu demande la vitesse lui-même.
+
+Flèches et ENTER   choisir une pièce, puis sa case
+E2 ENTER E4 ENTER  la même chose au clavier
+I  une idée        R  reprendre un coup
+J  jouer pour moi  T  tourner l'échiquier
+N  niveau          Échap deux fois : abandonner
 
 - Ce qui se clique sur l'image
 Power          allumer, éteindre

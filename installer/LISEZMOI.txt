@@ -23,9 +23,15 @@ fenêtre. Ils sont copiés dans le dossier ROM : ce n'est à faire qu'une fois.
 
 LES CASSETTES
 
-Un jeu original est fourni : LA NUÉE. Défendez la récolte contre des insectes
-géants. Une fois les ROM en place : F2, choisir NUEE.CAS, ENTER, puis F3. La
-touche F1 explique les règles.
+Trois jeux originaux sont fournis :
+
+  NUEE.CAS   LA NUÉE : défendez la récolte contre des insectes géants
+  CALE.CAS   FOND DE CALE : chargez un navire sans le faire pencher
+  RANG.CAS   DERNIER RANG : jouez aux échecs, du niveau facile à 1 minute par coup
+
+Une fois les ROM en place : F2, choisir la cassette, ENTER, puis F3. La touche
+F1 explique les règles. Sans joueur, la machine joue seule au bout de deux
+minutes ; une touche l'arrête.
 
 Pour ajouter les vôtres, déposez les fichiers (.cas, .bas, .cmd, .dsk, .zip)
 dans le dossier Cassettes, puis choisissez-les avec F2.
@@ -52,9 +58,10 @@ L'ESSENTIEL
 
 LICENCE
 
-Ce programme et le jeu LA NUÉE sont gratuits, sous licence MIT : vous pouvez
-les utiliser, les copier, les modifier et les redistribuer, à condition de
-garder le fichier LICENSE.txt. Ils sont fournis sans garantie.
+Ce programme et les jeux LA NUÉE, FOND DE CALE et DERNIER RANG sont gratuits,
+sous licence MIT : vous pouvez les utiliser, les copier, les modifier et les
+redistribuer, à condition de garder le fichier LICENSE.txt. Ils sont fournis
+sans garantie.
 
 Les bibliothèques utilisées ont leurs propres licences : LICENCES-TIERS.txt et
 LICENCES-RUST.html.

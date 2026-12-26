@@ -4,7 +4,8 @@
 
 Crée jeu.cas (cassette SYSTEM, NOM sur 6 lettres au plus) et jeu.sym (adresses
 des étiquettes, pour les essais). Directives : ORG, EQU, DB, DW, DS, GFX (points
-dessinés avec X et .), REPT/ENDR, MACRO/ENDM, END entrée.
+dessinés avec X et .), SEMI (trois lignes de points, en caractères graphiques),
+REPT/ENDR, MACRO/ENDM, INCLUDE fichier, END entrée.
 """
 
 import re
@@ -297,6 +298,14 @@ class Assembler:
                 raise AsmError(f"dessin : {dots}")
             for i in range(0, len(dots), 8):
                 self.emit([int(dots[i:i + 8].replace("X", "1").replace(".", "0"), 2)])
+        elif name == "SEMI":
+            rows = [row.strip().strip('"') for row in rest.split(",")]
+            width = len(rows[0])
+            if len(rows) != 3 or width % 2 or any(len(r) != width or set(r) - set("X.") for r in rows):
+                raise AsmError(f"dessin : {rest}")
+            for x in range(0, width, 2):
+                dots = "".join(row[x:x + 2] for row in rows)
+                self.emit([0x80 + sum(1 << i for i, dot in enumerate(dots) if dot == "X")])
         else:
             self.emit(self.encode(name, args))
 
@@ -305,10 +314,22 @@ class Assembler:
         text = re.sub(r"\b([0-9][0-9A-Fa-f]*)[Hh]\b", lambda m: str(int(m[1], 16)), text)
         return eval(text.replace("$", str(self.pc)), {"__builtins__": {}}, self.symbols)
 
-    def assemble(self, source):
+    def read(self, path):
+        """Lignes d'un fichier et de ceux qu'il inclut, sans commentaires."""
         lines = []
-        for number, line in enumerate(source.splitlines(), 1):
-            lines.append((number, self.uncomment(line)))
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            line = self.uncomment(line)
+            words = line.split()
+            if len(words) == 2 and words[0].upper() == "INCLUDE":
+                lines += self.read(path.parent / words[1])
+            else:
+                lines.append((f"{path.name}:{number}", line))
+        return lines
+
+    def assemble(self, source):
+        return self.build([(n, self.uncomment(line)) for n, line in enumerate(source.splitlines(), 1)])
+
+    def build(self, lines):
         lines = self.expand(lines)
         for self.final in (False, True):
             self.pc, self.scope = 0, ""
@@ -316,7 +337,7 @@ class Assembler:
                 try:
                     self.statement(line)
                 except (AsmError, KeyError, IndexError, SyntaxError, TypeError, ValueError) as error:
-                    raise SystemExit(f"ligne {number} : {line.strip()}\n  {type(error).__name__} {error}")
+                    raise SystemExit(f"{number} : {line.strip()}\n  {type(error).__name__} {error}")
         return self.code
 
     @staticmethod
@@ -352,7 +373,7 @@ def main():
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9]{0,5}", name):
         raise SystemExit("nom de cassette : 6 lettres ou chiffres au plus")
     assembler = Assembler()
-    code = assembler.assemble(path.read_text(encoding="utf-8"))
+    code = assembler.build(assembler.read(path))
     if assembler.entry is None:
         raise SystemExit("END manquant")
     path.with_suffix(".cas").write_bytes(cassette(code, assembler.entry, name))

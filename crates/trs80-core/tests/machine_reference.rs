@@ -164,3 +164,27 @@ fn audio_can_start_at_any_cycle() {
         assert!(m.read_audio(&mut [0; 16]) > 0);
     }
 }
+
+/// Le port 254 ne répond qu'au programme qui a demandé la vitesse.
+#[test]
+fn a_program_can_ask_for_speed_and_read_the_clock() {
+    // LD A,v ; OUT (254),A ; IN A,(254) ; LD (3C00H),A ; JR $
+    let run = |value: u8, clock: Option<u8>| {
+        let mut machine = Trs80::new(0x4000);
+        let code = [
+            0x3E, value, 0xD3, 0xFE, 0xDB, 0xFE, 0x32, 0, 0x3C, 0x18, 0xFE,
+        ];
+        machine.load_rom(&code, 0);
+        if let Some(tenths) = clock {
+            machine.set_clock(tenths);
+        }
+        machine.run(200);
+        let state = (machine.wants_speed(), machine.peek(0x3C00));
+        machine.reset();
+        assert!(!machine.wants_speed());
+        state
+    };
+    assert_eq!(run(0x4C, Some(0x35)), (true, 0x35));
+    assert_eq!(run(0x4C, None), (true, 0xBF)); // FF, sans le bit 6 de la vidéo
+    assert_eq!(run(0x01, Some(0x35)), (false, 0xBF));
+}

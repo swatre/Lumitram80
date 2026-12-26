@@ -3,6 +3,7 @@
 ; Des insectes geants fondent sur la recolte. Un canon a eau et quatre meules
 ; de foin la defendent. Fleches : deplacer. Espace : tirer. P : pause.
 ; BREAK : abandonner.
+; Sans joueur, la machine joue seule au bout de deux minutes.
 ;
 ; Assembler : python jeux/outils/asm80.py jeux/nuee/nuee.asm NUEE
 ;
@@ -16,6 +17,7 @@
 VIDEO   EQU 3C00H
 KEYS    EQU 3840H           ; rangee des fleches et de la barre d'espace
 KEYP    EQU 3804H           ; rangee de la touche P
+ANYKEY  EQU 387FH           ; toutes les rangees, sauf SHIFT
 BUF     EQU 7000H           ; image en preparation, 16 rangees de 64
 HAYNEW  EQU 7400H           ; le foin intact, 2 rangees de 64
 HAYB    EQU 7480H           ; le foin, abime pendant le jeu
@@ -34,6 +36,9 @@ PITCHY  EQU 6
 INSW    EQU 5               ; largeurs des dessins en cellules
 CANW    EQU 7
 QUEENW  EQU 8
+DEMO1   EQU 2400            ; attente avant la demonstration, en 1/20 s
+DEMO2   EQU 600             ; puis entre deux demonstrations
+DEMOLEN EQU 2100            ; duree en images, soit 75 secondes
 INSV    EQU 90              ; 6 decalages x 3 rangees x INSW
 
 TICK MACRO
@@ -78,6 +83,8 @@ START:  di
         ld (SEED),hl
         ld a,3
         ld (FLAP),a
+        ld hl,DEMO1
+        ld (WAITING),hl
         call TABLES
         call SHAPES
         call MAKEHAY
@@ -88,7 +95,18 @@ START:  di
 ; ======================================================================
 TITLE:  ld sp,STACK
         call QUIET
-        ld hl,TUNE
+        ld hl,DEMO
+        ld a,(hl)
+        ld (hl),0
+        or a
+        jr z,.again
+        ld hl,LAST              ; la demonstration rend le score du joueur
+        ld de,SCORE
+        call COPY3
+        call SHOWALL
+        call DRAWTITLE
+        call UNTOUCHED
+.again: ld hl,TUNE
         ld (TPTR),hl
 .note:  call FLIP
         call DRAWTITLE
@@ -96,10 +114,14 @@ TITLE:  ld sp,STACK
         ld a,(hl)
         or a
         jr z,.wait
+        inc a                   ; le dessin du titre compte aussi
+        inc a
+        ld c,a
+        push bc
         call PLAY               ; une note, HL avance
         ld (TPTR),hl
-        call FIRE
-        jr nz,NEWGAME
+        pop bc
+        call WAITED
         jr .note
 .wait:  ld b,30                 ; l'air est fini : battements d'ailes
 .beat:  push bc
@@ -113,16 +135,46 @@ TITLE:  ld sp,STACK
         exx
         call IDLE
         call RND
-        call FIRE
+        ld c,0
+        call WAITED
         pop bc
-        jr nz,.go
         djnz .idle
+        ld c,4
+        call WAITED
         pop bc
         djnz .beat
-        jr TITLE
-.go:    pop bc
+        jr .again
 
-NEWGAME: ld a,3
+; Une touche ? Espace commence, une autre remet l'attente a zero. Sinon C
+; vingtiemes de seconde ont passe ; au bout du compte, la demonstration.
+WAITED: ld a,(KEYS)
+        and 80H
+        jr nz,NEWGAME
+        ld a,(ANYKEY)
+        or a
+        jr z,.none
+        ld hl,DEMO1
+        ld (WAITING),hl
+        ret
+.none:  ld hl,(WAITING)
+        ld e,c
+        ld d,0
+        or a
+        sbc hl,de
+        ld (WAITING),hl
+        ret nc
+        ld hl,DEMO2
+        ld (WAITING),hl
+        ld a,1
+        ld (DEMO),a
+        ld hl,DEMOLEN
+        ld (DEMOT),hl
+        ld hl,SCORE
+        ld de,LAST
+        call COPY3
+
+NEWGAME: ld sp,STACK
+        ld a,3
         ld (LIVES),a
         xor a
         ld (WAVE),a
@@ -184,6 +236,7 @@ MAIN:   exx
         ld (SPARE),a
         call SOUND
         call IDLE
+        call DEMOKEY
 
         ld a,(LOST)
         or a
@@ -197,6 +250,9 @@ MAIN:   exx
         ld hl,DEAD
         or (hl)
         jr z,.cleared
+        ld a,(DEMO)
+        or a
+        jr nz,.demo
         ld a,(KEYS)
         and 4
         jr nz,.quit
@@ -205,6 +261,13 @@ MAIN:   exx
         call c,PAUSE
         jp MAIN
 .quit:  call QUIET
+        jp TITLE
+.demo:  ld hl,(DEMOT)
+        dec hl
+        ld (DEMOT),hl
+        ld a,h
+        or l
+        jp nz,MAIN
         jp TITLE
 .cleared: call QUIET
         jp NEWWAVE
@@ -218,6 +281,17 @@ MAIN:   exx
         call SHOWALL
         jp MAIN
 
+; Pendant la demonstration, toute touche ramene au titre.
+DEMOKEY: ld a,(DEMO)
+        or a
+        ret z
+        ld a,(ANYKEY)
+        or a
+        ret z
+        ld hl,DEMO1
+        ld (WAITING),hl
+        jp TITLE
+
 PAUSE:  call QUIET
         ld hl,VIDEO+11*64+29
         ld de,TPAUSE
@@ -230,6 +304,17 @@ RELEASE: ld bc,3000             ; contacts stables
 .l:     ld a,(KEYP)
         rra
         jr c,RELEASE
+        dec bc
+        ld a,b
+        or c
+        jr nz,.l
+        ret
+
+; Attend que tout soit relache, contacts stables.
+UNTOUCHED: ld bc,3000
+.l:     ld a,(ANYKEY)
+        or a
+        jr nz,UNTOUCHED
         dec bc
         ld a,b
         or c
@@ -259,6 +344,7 @@ GAMEOVER: call QUIET
         ld b,a
         exx
         call IDLE
+        call DEMOKEY
         pop bc
         djnz .l
         jp TITLE
@@ -277,7 +363,10 @@ CANNON: ld a,(DEAD)
         and 1
         inc a
         ld b,a
+        ld a,(DEMO)
+        or a
         ld a,(KEYS)
+        call nz,ROBOT
         ld c,a
         ld a,(PX)
         bit 5,c
@@ -306,6 +395,186 @@ CANNON: ld a,(DEAD)
         ld hl,XSHOT
         ld a,3
         jp SAY
+
+; ======================================================================
+; DEMONSTRATION : LA MACHINE JOUE
+; ======================================================================
+; Rend dans A les touches qu'un joueur tiendrait. Garde B.
+ROBOT:  push bc
+        exx                     ; le temps passe entre deux TICK
+        ld a,b
+        sub 17
+        ld b,a
+        exx
+        call .think
+        pop bc
+        ret
+.think: ld ix,VENOM             ; une goutte tombe sur le canon ?
+        ld b,3
+.drop:  ld a,(ix+0)
+        cp 24
+        jr c,.safe
+        ld a,(ix+1)
+        call NEAR
+        jp c,DODGE
+.safe:  inc ix
+        inc ix
+        djnz .drop
+        TICK
+        ld a,(DON)
+        dec a
+        jr nz,.queen
+        ld a,(DX)
+        add a,4
+        ld e,a
+        ld a,(DY)
+        cp GROUND-16
+        jp c,AIM                ; le plongeur est encore haut : le viser
+        ld a,e
+        call NEAR
+        jp c,DODGE
+.queen: ld a,(QON)
+        or a
+        jr z,.swarm
+        ld a,(QX)               ; la reine avance d'un point par image
+        add a,7+18
+        ld e,a
+        ld a,(QDIR)
+        or a
+        ld a,e
+        jr z,.ahead
+        sub 36
+.ahead: ld e,a
+        sub 6
+        cp SW-14
+        jp c,AIM
+
+.swarm: ld a,(COUNT)            ; de combien la nuee avance avant l'impact
+        ld b,28
+        cp 2
+        jr c,.lead
+        ld b,14
+        cp 4
+        jr c,.lead
+        ld b,7
+        cp 10
+        jr c,.lead
+        ld b,3
+.lead:  ld a,(DIR)
+        or a
+        ld a,b
+        jr z,.first
+        neg
+.first: ld hl,FX
+        add a,(hl)
+        add a,4
+        ld d,a                  ; D colonne visee du premier insecte
+        ld ix,ALIVE
+        ld b,255                ; B plus petit ecart, E sa colonne
+        ld e,SW/2
+        ld c,0
+.cell:  ld a,(ix+0)
+        dec a
+        jr nz,.next
+        ld a,(PX)
+        add a,5
+        sub d
+        jr nc,.abs
+        neg
+.abs:   cp b
+        jr nc,.next
+        ld b,a
+        ld e,d
+.next:  inc ix
+        ld a,d
+        add a,PITCHX
+        ld d,a
+        inc c
+        ld a,c
+        and 3
+        jr nz,.still
+        TICK
+.still: ld a,c
+        cp 10
+        jr z,.odd
+        cp 30
+        jr z,.odd
+        cp 20
+        jr z,.row
+        cp SLOTS
+        jr nz,.cell
+        jr AIM
+.odd:   ld a,d                  ; rang decale de 5 points
+        sub COLS*PITCHX-5
+        jr .rank
+.row:   ld a,d
+        sub COLS*PITCHX+5
+.rank:  ld d,a
+        jr .cell
+
+; Va vers la colonne E et tire si rien ne gene.
+AIM:    ld a,(PX)
+        add a,5
+        ld c,a
+        sub e
+        ld d,20H                ; gauche
+        jr nc,.abs
+        neg
+        ld d,40H                ; droite
+.abs:   cp 2
+        jr nc,.move
+        ld d,0
+.move:  cp 4
+        ld a,d
+        ret nc
+        push de
+        call RND                ; du foin au-dessus ? rarement, au travers
+        and 63
+        jr z,.fire
+        ld b,HAYTOP
+.hay:   push bc
+        call HAYADR
+        and (hl)
+        pop bc
+        jr nz,.no
+        inc b
+        ld a,b
+        cp HAYTOP+6
+        jr nz,.hay
+.fire:
+        TICK
+        pop de
+        ld a,d
+        or 80H
+        ret
+.no:    pop de
+        ld a,d
+        or a
+        ret nz
+        ld a,40H                ; sort de dessous la meule
+        ret
+
+; Colonne A : retenue si elle menace le canon. Rend A - PX + 3.
+NEAR:   ld hl,PX
+        sub (hl)
+        add a,3
+        cp 18
+        ret
+
+; S'ecarte de la menace, sauf contre un bord.
+DODGE:  cp 9
+        ld a,(PX)
+        jr c,.right
+        cp 4
+        ld a,20H
+        ret nc
+        ld a,40H
+        ret
+.right: cp SW-16
+        ld a,40H
+        ret c
+        ld a,20H
+        ret
 
 ; Le jet monte de deux points, un par un pour ne rien traverser.
 SHOT:   ld a,(SY)
@@ -1267,7 +1536,15 @@ COMPOSE: call CLEAR
         ld a,(EXY1)
         ld b,a
         call DRAWINS
-.nosplash: ld a,(MSGT)
+.nosplash: ld a,(DEMO)
+        or a
+        jr z,.nodemo
+        ld a,(FRAME)
+        and 16
+        ld hl,BUF+64+60
+        ld de,TDEMO
+        call z,PUTSW
+.nodemo: ld a,(MSGT)
         or a
         ret z
         ld hl,BUF+64
@@ -1732,7 +2009,11 @@ PUTSW:  ld a,(de)
         inc hl
         jr PUTSW
 
-RECORD: ld hl,SCORE+2
+; La demonstration ne bat pas de record.
+RECORD: ld a,(DEMO)
+        or a
+        ret nz
+        ld hl,SCORE+2
         ld de,BEST+2
         ld b,3
 .cmp:   ld a,(de)
@@ -1745,13 +2026,8 @@ RECORD: ld hl,SCORE+2
         ret
 .better: ld hl,SCORE
         ld de,BEST
-        ld bc,3
+COPY3:  ld bc,3
         ldir
-        ret
-
-; Rend NZ si la barre d'espace est enfoncee.
-FIRE:   ld a,(KEYS)
-        and 80H
         ret
 
 ; Hasard : A et L, sur 65535 valeurs.
@@ -1921,6 +2197,9 @@ PLAYALL: ld a,(hl)
         or a
         ret z
         call PLAY
+        push hl
+        call DEMOKEY
+        pop hl
         ld b,0                  ; detache les notes
 .gap:   djnz .gap
         jr PLAYALL
@@ -2192,6 +2471,7 @@ TBEST:  DB "RECORD",0
 TNIGHT: DB "NUIT ",0
 TCANS:  DB "CANONS ",0
 TPAUSE: DB "PAUSE",0
+TDEMO:  DB "DEMO",0
 T200:   DB "+200",0
 TBLANK: DB "                           ",0
 TLOST:  DB "   LA RECOLTE EST PERDUE   ",0
@@ -2392,6 +2672,10 @@ VENOM:  DS 8                    ; ligne et colonne de trois gouttes
 SEED:   DS 2
 SCORE:  DS 3
 BEST:   DS 3
+LAST:   DS 3
+DEMO:   DS 1
+DEMOT:  DS 2
+WAITING: DS 2
 LIVES:  DS 1
 WAVE:   DS 1
 EXTRA:  DS 1
