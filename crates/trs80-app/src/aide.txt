@@ -57,7 +57,7 @@ Taper F2, choisir RANG.CAS, ENTER, puis F3.
 
 Un jeu d'échecs, en sept niveaux. La machine réfléchit au plus
 le temps indiqué, le même sur tous les PC. Laisser F8 sur Z80
-1.77MHZ : le jeu demande la vitesse lui-même.
+1.77MHZ : le jeu passe seul en Z80 RAPIDE quand il réfléchit.
 
 Flèches et ENTER   choisir une pièce, puis sa case
 E2 ENTER E4 ENTER  la même chose au clavier

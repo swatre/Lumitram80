@@ -122,7 +122,7 @@ Lancer : `F2`, `CALE.CAS`, `ENTER`, `F3`. Flèches gauche et droite pour déplac
 
 Un jeu d'échecs complet, écrit pour ce projet en assembleur Z80 : roque, prise en passant, promotion au choix, nulles par répétition, par les 50 coups ou par manque de matériel.
 
-Sept niveaux : deux faciles, puis 2, 5, 15, 30 ou 60 secondes de réflexion au plus par coup. **La durée est la même sur tous les PC :** le jeu demande à Lumitram 80 d'accélérer le processeur pendant qu'il réfléchit, et lui seul. Un PC plus rapide n'attend pas moins, il joue mieux.
+Sept niveaux : deux faciles, puis 2, 5, 15, 30 ou 60 secondes de réflexion au plus par coup. **La durée est la même sur tous les PC :** le jeu demande à Lumitram 80 d'accélérer le processeur pendant qu'il réfléchit, et lui seul. Le bandeau affiche alors « Z80 RAPIDE ». Un PC plus rapide n'attend pas moins, il joue mieux.
 
 Lancer : `F2`, `RANG.CAS`, `ENTER`, `F3`. Choisir une pièce puis sa case avec les flèches et `ENTER`, ou au clavier : `E2` `ENTER` `E4` `ENTER`. `I` donne une idée, `R` reprend un coup, `J` fait jouer la machine à votre place, `T` tourne l'échiquier, `N` change de niveau. Pendant la réflexion, `J` fait jouer tout de suite. `Échap`, deux fois, pour abandonner.
 

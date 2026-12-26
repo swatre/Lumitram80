@@ -896,7 +896,7 @@ impl App {
         }
     }
 
-    pub(crate) fn band(&self) -> Band {
+    pub fn band(&self) -> Band {
         let page = if self.board_shown() {
             Some(("LES ROM DU TRS-80".into(), ""))
         } else if self.help.is_some() {
@@ -1002,8 +1002,10 @@ impl App {
         } else {
             "K7 REELLE"
         };
-        let cpu = if s.fast_cpu {
-            "Z80 RAPIDE"
+        // Un programme peut aussi demander la vitesse, le temps d'un calcul.
+        // L'espace final évite de décaler la suite du bandeau à ce moment-là.
+        let cpu = if s.fast_cpu || self.machine.wants_speed() {
+            "Z80 RAPIDE "
         } else {
             "Z80 1.77MHZ"
         };
