@@ -23,12 +23,13 @@ fenêtre. Ils sont copiés dans le dossier ROM : ce n'est à faire qu'une fois.
 
 LES CASSETTES
 
-Quatre jeux originaux sont fournis :
+Cinq jeux originaux sont fournis :
 
   NUEE.CAS   LA NUÉE : défendez la récolte contre des insectes géants
   CALE.CAS   FOND DE CALE : chargez un navire sans le faire pencher
   RANG.CAS   DERNIER RANG : jouez aux échecs, du niveau facile à 1 minute par coup
   FROTTE.CAS QUI S'Y FROTTE : un hérisson, des graines et quatre bêtes affamées
+  GRISOU.CAS GARE AU GRISOU : remontez les lampes d'une mine qui s'éboule
 
 Une fois les ROM en place : F2, choisir la cassette, ENTER, puis F3. La touche
 F1 explique les règles. Sans joueur, la machine joue seule au bout de deux
@@ -59,9 +60,9 @@ L'ESSENTIEL
 
 LICENCE
 
-Ce programme et les jeux LA NUÉE, FOND DE CALE, DERNIER RANG et QUI S'Y FROTTE
-sont gratuits, sous licence MIT : vous pouvez les utiliser, les copier, les modifier et les
-redistribuer, à condition de garder le fichier LICENSE.txt. Ils sont fournis
+Ce programme et les jeux LA NUÉE, FOND DE CALE, DERNIER RANG, QUI S'Y FROTTE et
+GARE AU GRISOU sont gratuits, sous licence MIT : vous pouvez les utiliser, les
+copier, les modifier et les redistribuer, à condition de garder le fichier LICENSE.txt. Ils sont fournis
 sans garantie.
 
 Les bibliothèques utilisées ont leurs propres licences : LICENCES-TIERS.txt et

@@ -64,6 +64,18 @@ une châtaigne, il pique : les bêtes fuient et valent 200, puis
 l'autre. Une vie de plus est offerte à 10000 points.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
+- Un jeu fourni : GARE AU GRISOU
+Taper F2, choisir GRISOU.CAS, ENTER, puis F3.
+
+Flèches  avancer, creuser    Espace + flèche  sans avancer
+P  pause     R  recommencer (une vie)     Échap  abandonner
+
+Rapporter assez de lampes ouvre la cage. Un rocher roule sur un
+autre et écrase ce qu'il trouve. Le grisou monte et explose près
+du mineur, ou sous un choc. Dans une case vide, Espace + flèche
+pose un étai, qui retient tout. Une vie de plus tous les 5000.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
 - Un jeu fourni : DERNIER RANG
 Taper F2, choisir RANG.CAS, ENTER, puis F3.
 

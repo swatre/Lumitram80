@@ -1,0 +1,292 @@
+; Les seize puits de GARE AU GRISOU. Format : voir jeux/outils/puits.py.
+; Une solution de chacun a ete trouvee, puis rejouee dans le jeu.
+
+PUITS LE PREMIER JOUR
+CONSEIL CREUSEZ, MAIS REGARDEZ AU-DESSUS DE VOUS
+air 120 lampes 14 etais 3 crue 8 graine 1887
+fond . roche 30 lampe 9 vide 12
+rect . 1,1 9 3
+mettre * 7,2
+mettre o 5,1
+mettre M 3,2
+mettre C 28,17
+
+PUITS LES EBOULIS
+CONSEIL UN ROCHER POSE SUR UN AUTRE ROULE DANS LE VIDE
+air 110 lampes 14 etais 3 crue 8 graine 4021
+fond . roche 48 lampe 9 vide 26
+rect # 1,6 22 1
+rect # 9,12 22 1
+mettre M 2,2
+mettre C 28,17
+rect . 1,2 1 1
+
+PUITS LES ETAIS
+CONSEIL ESPACE ET FLECHE POSE UN ETAI DANS UNE CASE VIDE
+air 110 lampes 10 etais 6 crue 8 graine 733
+fond . roche 16 lampe 6 vide 4
+plan 3,4
+############
+#oooooooooo#
+#*..*..*..*#
+#..........#
+#          #
+#          #
+#####  #####
+fin
+plan 17,9
+############
+#oooo..oooo#
+#oooo..oooo#
+#*..*..*..*#
+#..........#
+#          #
+#          #
+#####  #####
+fin
+mettre M 2,2
+mettre C 2,17
+
+PUITS LE GRISOU
+CONSEIL IL MONTE. OUVREZ-LUI UN CHEMIN, OU ETAYEZ
+air 100 lampes 15 etais 4 crue 8 graine 911
+fond . roche 14 lampe 4 vide 0
+plan 4,3
+      G
+.........
+..*..*..*
+fin
+plan 16,4
+g
+...........
+.*...*...*.
+fin
+plan 4,9
+#########
+#g     g#
+#.......#
+#*.*.*.*#
+####.####
+fin
+plan 17,9
+#########
+#G  o  G#
+#.......#
+#*.*.*.*#
+####.####
+fin
+mettre M 14,2
+mettre C 14,17
+
+PUITS LES RATS
+CONSEIL ILS LONGENT LES MURS. UN ROCHER LES ECRASE
+air 100 lampes 14 etais 4 crue 8 graine 58
+fond . roche 26 lampe 4 vide 0
+plan 4,4
+          n
+ ........  
+ .*....*.  
+ ........  
+
+fin
+plan 18,4
+n         
+ .......  
+ .*...*.  
+ .......  
+
+fin
+plan 4,12
+          R
+ ........  
+ .*.*..*.  
+
+fin
+plan 18,12
+R         
+ .......  
+ .*.*.*.  
+
+fin
+mettre M 16,9
+mettre C 16,17
+
+PUITS L'INFILTRATION
+CONSEIL L'EAU SUIT VOS GALERIES. CREUSEZ AU PLUS COURT
+air 80 lampes 13 etais 5 crue 5 graine 3105
+fond . roche 26 lampe 8 vide 0
+rect # 1,3 30 1
+rect ~ 1,1 30 2
+rect . 8,3 1 1
+rect . 23,3 1 1
+rect ~ 8,3 1 1
+rect ~ 23,3 1 1
+mettre M 15,5
+mettre C 15,17
+
+PUITS LA CHEMINEE
+CONSEIL CE QUI TOMBE SUR LE GRISOU LE FAIT SAUTER
+air 100 lampes 14 etais 4 crue 8 graine 2718
+fond . roche 30 lampe 7 vide 0
+rect # 13,2 1 14
+rect # 18,2 1 14
+rect _ 14,1 4 15
+mettre G 14,2 16,8
+mettre g 17,5
+mettre * 14,15 15,15 16,15 17,15
+mettre M 2,9
+mettre C 29,9
+
+PUITS LE COFFRE
+CONSEIL FAITES SAUTER LE MUR, PAS LES LAMPES
+air 110 lampes 12 etais 4 crue 8 graine 640
+fond . roche 24 lampe 6 vide 4
+plan 10,5
+%%%%%%%%%%%%
+#          #
+#  ******  #
+#  ......  #
+#          #
+%%%%%%%%%%%%
+fin
+mettre o 9,6 22,6
+mettre . 9,7 22,7 8,7 23,7
+mettre g 9,8
+mettre G 22,8
+mettre % 8,8 9,9 23,8 22,9
+mettre M 3,2
+mettre C 28,2
+
+PUITS LA GRANDE SALLE
+CONSEIL RESTEZ PRES DES PILIERS
+air 90 lampes 12 etais 6 crue 8 graine 1515
+fond . roche 24 lampe 10 vide 0
+rect _ 5,5 22 9
+mettre # 8,7 13,7 18,7 23,7 8,11 13,11 18,11 23,11
+mettre * 8,6 13,6 18,6 23,6 8,10 13,10 18,10 23,10
+mettre r 5,13
+mettre R 26,5
+mettre n 26,13
+mettre M 2,2
+mettre C 29,17
+
+PUITS L'INONDATION
+CONSEIL UN ROCHER DANS L'EAU LA FAIT MONTER
+air 80 lampes 16 etais 6 crue 3 graine 8086
+fond . roche 34 lampe 10 vide 6
+mettre ~ 2,1 15,1 29,1
+rect _ 10,9 12 1
+mettre M 15,16
+mettre C 15,8
+
+PUITS LE NID
+CONSEIL LAISSEZ LES ROCHERS TRAVAILLER POUR VOUS
+air 100 lampes 11 etais 5 crue 8 graine 377
+fond . roche 44 lampe 8 vide 0
+plan 8,7
+################
+#   n      R   #
+# ##.######.## #
+# #* * ** * *# #
+# ##.######.## #
+#   R      n   #
+################
+fin
+mettre . 15,7 16,13
+mettre M 2,17
+mettre C 29,2
+
+PUITS LES VOUTES
+CONSEIL CREUSER VERS LE HAUT LIBERE LE GRISOU
+air 90 lampes 15 etais 6 crue 8 graine 1234
+fond . roche 26 lampe 9 vide 0
+rect _ 3,4 11 1
+rect _ 17,7 12 1
+rect _ 3,10 11 1
+rect _ 17,13 12 1
+rect _ 3,16 11 1
+mettre g 6,4 20,7 6,10 20,13
+mettre G 11,4 26,7 11,10 26,13 8,16
+mettre M 16,2
+mettre C 16,17
+
+PUITS LE DEDALE
+CONSEIL LES RATS TOURNENT TOUJOURS DU MEME COTE
+air 110 lampes 10 etais 4 crue 8 graine 99
+fond . roche 0 lampe 0 vide 0
+plan 1,1
+M  #     #   *   #      #    *
+ # # ### # ##### # #### # ####
+ #   #*#   #   #   #  * #     
+ ##### ##### # ##### ##### ## 
+     #   n   #     #    R  #  
+#### # ##### ##### # ##### # #
+*  #   #   #   #   # # *   #  
+ # ##### # ### # ### # ##### #
+ #   #  *#   #   #   # n   #  
+ ### # ##### ##### ### ### # #
+   #       #    *  #     #    
+ # ####### # ##### # ### # ## 
+ #   R   # #   #   # #*# #  # 
+ ####### # ### # ### # # ## # 
+ #  *  # #   # #   #   #  # # 
+ # ### # ### # ### ### ## # # 
+ #   #   #*    #        #   # 
+ ### ##### ##### ######## ##C 
+fin
+
+PUITS LA POUDRIERE
+CONSEIL UNE SEULE ETINCELLE, ET TOUT Y PASSE
+air 90 lampes 18 etais 6 crue 8 graine 2024
+fond . roche 34 lampe 9 vide 0
+plan 6,3
+    
+ gG 
+fin
+plan 21,3
+    
+ gG 
+fin
+plan 13,8
+      
+ gGgG 
+      
+fin
+plan 6,14
+    
+ gG 
+fin
+plan 21,14
+    
+ gG 
+fin
+mettre M 2,10
+mettre C 29,10
+
+PUITS LE FOND NOIR
+CONSEIL ICI, TOUT TIENT PAR HABITUDE
+air 90 lampes 19 etais 9 crue 8 graine 5150
+fond . roche 82 lampe 14 vide 4
+rect . 1,9 30 1
+mettre M 2,9
+mettre C 29,9
+
+PUITS LA DERNIERE LAMPE
+CONSEIL TOUT CE QUE VOUS SAVEZ, D'UN SEUL COUP
+air 100 lampes 15 etais 9 crue 7 graine 1906
+fond . roche 36 lampe 9 vide 0
+rect # 1,6 30 1
+rect # 1,13 30 1
+rect . 6,6 2 1
+rect . 24,6 2 1
+rect . 14,13 3 1
+rect _ 8,9 16 1
+mettre g 12,9
+mettre G 18,9
+rect _ 3,15 9 2
+mettre R 3,16
+rect _ 20,15 9 2
+mettre n 28,16
+mettre ~ 15,1 16,1
+mettre M 2,2
+mettre C 16,17

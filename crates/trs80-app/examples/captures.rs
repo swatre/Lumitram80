@@ -90,6 +90,15 @@ fn main() -> Result<(), Box<dyn Error>> {
         hedgehog.capture(&format!("frotte_{step:03}"), View::new(720, 560, true))?;
     }
 
+    // La mine, jouée de même.
+    let mut mine = studio(&roms);
+    mine.load("grisou/grisou.cas");
+    mine.run(154.5);
+    for step in 0..180 {
+        mine.run(4.0 * FRAME);
+        mine.capture(&format!("grisou_{step:03}"), View::new(720, 560, true))?;
+    }
+
     // Le jeu d'échecs, joué lui aussi par sa démonstration.
     let mut chess = studio(&roms);
     chess.load("echecs/rang.cas");
