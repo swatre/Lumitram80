@@ -55,10 +55,10 @@ Source: "{#Programme}"; DestDir: "{app}"; DestName: "Lumitram80.exe"; Flags: ign
 Source: "LISEZMOI.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Licences}\*"; DestDir: "{app}"; Flags: ignoreversion
 ; Une cassette déjà présente n'est ni remplacée ni effacée, sauf une ancienne
-; version de LA NUÉE : voir NueeARemplacer.
-Source: "..\jeux\nuee\nuee.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: uninsneveruninstall; Check: NueeAInstaller
+; version de LA NUÉE ou de DERNIER RANG : voir AncienneVersion.
+Source: "..\jeux\nuee\nuee.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: uninsneveruninstall; Check: AInstaller('nuee.cas')
 Source: "..\jeux\cale\cale.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
-Source: "..\jeux\echecs\rang.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "..\jeux\echecs\rang.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: uninsneveruninstall; Check: AInstaller('rang.cas')
 Source: "..\jeux\frotte\frotte.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "..\jeux\grisou\grisou.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "..\jeux\monte\monte.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
@@ -75,21 +75,22 @@ Type: files; Name: "{userappdata}\TRS80\reglages.ini"
 Type: dirifempty; Name: "{userappdata}\TRS80"
 
 [Code]
-{ Empreintes de LA NUÉE dans les versions passées : en ajouter une à chaque
-  changement du jeu. Un fichier inconnu appartient à l'utilisateur. }
-function NueeARemplacer(Fichier: String): Boolean;
+{ Empreintes de nos jeux dans les versions passées : en ajouter une à chaque
+  changement d'un jeu. Un fichier inconnu appartient à l'utilisateur. }
+function AncienneVersion(Fichier: String): Boolean;
 var
   Empreinte: String;
 begin
   Empreinte := GetSHA256OfFile(Fichier);
-  Result := (Empreinte = 'b6d38c893320a17334c79302d1cdfd67ab85ee8dea64c2c55f4aaab2c4c2bfe9') { 1.4.0 à 1.6.0 }
-    or (Empreinte = '4c2c605b7573a924d3b8c480035c6912549d1257d60b04ea48548709dcf9f2aa'); { 1.6.1 }
+  Result := (Empreinte = 'b6d38c893320a17334c79302d1cdfd67ab85ee8dea64c2c55f4aaab2c4c2bfe9') { LA NUÉE, 1.4.0 à 1.6.0 }
+    or (Empreinte = '4c2c605b7573a924d3b8c480035c6912549d1257d60b04ea48548709dcf9f2aa') { LA NUÉE, 1.6.1 }
+    or (Empreinte = '5f303c67cfbbcdc97b3dc2a718fb665266b044fbc02abe5839c686d77162bfd8'); { DERNIER RANG, 1.8.0 à 1.11.0 }
 end;
 
-function NueeAInstaller: Boolean;
+function AInstaller(Nom: String): Boolean;
 var
   Fichier: String;
 begin
-  Fichier := ExpandConstant('{userdocs}\TRS-80\Cassettes\nuee.cas');
-  Result := not FileExists(Fichier) or NueeARemplacer(Fichier);
+  Fichier := ExpandConstant('{userdocs}\TRS-80\Cassettes\') + Nom;
+  Result := not FileExists(Fichier) or AncienneVersion(Fichier);
 end;

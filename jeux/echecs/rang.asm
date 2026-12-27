@@ -2,7 +2,8 @@
 ;
 ; Fleches et ENTER, ou la case au clavier (E2 ENTER E4 ENTER).
 ; I : une idee. J : jouer a ma place. R : retour. T : tourner l'echiquier.
-; N : niveau. BREAK : abandonner. Pendant la reflexion, J : jouer tout de suite.
+; N : niveau. S : sauver la partie sur cassette, L au titre pour la reprendre.
+; BREAK : abandonner. Pendant la reflexion, J : jouer tout de suite.
 ; Sans joueur, la machine joue seule au bout de deux minutes.
 ;
 ; Assembler : python jeux/outils/asm80.py jeux/echecs/rang.asm RANG
@@ -14,6 +15,8 @@
 ;   et son contour ; une case claire montre le dessin en negatif.
 ; - OUT 254,4CH demande a Lumitram 80 un processeur rapide, IN 254 lit alors
 ;   l'heure. Sur une vraie machine ce port rend 255 : le temps est estime.
+; - Une partie est la suite de ses coups : la cassette n'en garde pas plus. Le
+;   moteur occupe la memoire de la ROM : le jeu ecrit et lit la bande lui-meme.
 
 CLKPORT EQU 0FEH
 VIDEO   EQU 3C00H
@@ -26,8 +29,10 @@ KD      EQU 4
 KF      EQU 6
 KI      EQU 9
 KJ      EQU 10
+KL      EQU 12
 KN      EQU 14
 KR      EQU 18
+KS      EQU 19
 KT      EQU 20
 K0      EQU 32
 KENTER  EQU 48
@@ -71,6 +76,7 @@ TITLE:  ld sp,STACK
         ld hl,DEMO1
         ld (REST),hl
         xor a
+        out (0FFH),a            ; une lecture abandonnee : moteur arrete
         ld (DEMO),a
         ld (FLIP),a
         ld (CURON),a
@@ -138,6 +144,8 @@ TITLE:  ld sp,STACK
         jr z,.up
         cp KC
         jr z,.mode
+        cp KL
+        jp z,LOAD
         sub K0+1
         cp LEVELN
         jr nc,.key
@@ -176,7 +184,7 @@ BEGIN:  ld (HUMANS),a
         call FAST
         call NEWTT
         call REPLAY
-        call SLOW
+SHOWALL: call SLOW
         call CLS
         call DRAWALL
 
@@ -249,6 +257,8 @@ HKEY:   ld a,1
         jp z,.mine
         cp KI
         jp z,.idea
+        cp KS
+        jp z,SAVE
         dec a                   ; A a H : la colonne
         cp 8
         jr c,.file
@@ -438,18 +448,8 @@ MACHINE: call TOPLAY
         call LEGALS
         call SLOW
         pop de
-        ld a,(NLEG)
-        ld b,a
-        ld hl,LEG
-.chk:   ld a,(hl)
-        inc hl
-        cp e
-        ld a,(hl)
-        inc hl
-        jr nz,.n
-        cp d
+        call ISLEGAL
         jr z,.ok
-.n:     djnz .chk
         ld de,(LEG)
 .ok:    ex de,hl
 .play:  call SHOWMV
@@ -863,6 +863,21 @@ LEGALS: ld ix,FRAMES
         inc (hl)
         jr .l
 
+; Z si DE est un coup legal.
+ISLEGAL: ld a,(NLEG)
+        ld b,a
+        ld hl,LEG
+.l:     ld a,(hl)
+        inc hl
+        cp e
+        ld a,(hl)
+        inc hl
+        jr nz,.n
+        cp d
+        ret z
+.n:     djnz .l
+        ret                     ; NZ : DJNZ garde les indicateurs
+
 ; Z et HL = coup legal de B vers C (n'importe ou si C = NOEP).
 FINDMV: ld a,(NLEG)
         or a
@@ -961,6 +976,239 @@ BOOK:   ld hl,(PLYN)
         or a
         ret
 .none:  xor a
+        ret
+
+; ======================================================================
+; LA CASSETTE
+; ======================================================================
+; Bande a 500 bauds, comme la ROM : amorce de zeros, A5, puis TMAGIC (PARTIE et
+; six lettres pour le jeu), LEVEL a FLIP, PLYN, les coups et la somme.
+HEADLEN EQU 12+5+2
+
+SAVE:   ld hl,TSAVE
+        call MSG1
+        ld hl,TREC
+        call MSG2
+        call WAITKEY
+        cp KENTER
+        jp nz,HUMAN
+        ld hl,TWRITE
+        call MSG2
+        ld de,0
+        ld b,d
+.lead:  call WBYTE
+        djnz .lead
+        ld e,0A5H
+        call WBYTE
+        ld hl,TMAGIC
+        ld c,12
+        call WBLOCK
+        ld hl,LEVEL
+        ld c,5
+        call WBLOCK
+        ld hl,PLYN
+        ld c,2
+        call WBLOCK
+        ld hl,(PLYN)
+        add hl,hl
+        ld b,h
+        ld c,l
+        ld hl,GLIST
+        call WBLOCK
+        ld e,d
+        call WBYTE
+        xor a
+        out (0FFH),a
+        call TOPLAY
+        ld hl,TSAVED
+        ld de,PANEL+13*64
+        call MSGPUT
+        jp HKEY
+
+; BC octets depuis HL, ajoutes a la somme D. Rend BC nul.
+WBLOCK: ld a,b
+        or c
+        ret z
+        ld e,(hl)
+        inc hl
+        dec bc
+        call SUM
+        call WBYTE
+        jr WBLOCK
+
+; Octet E ajoute a la somme D.
+SUM:    ld a,d
+        rlca
+        add a,e
+        ld d,a
+        ret
+
+; Ecrit E, garde tout sauf A. Une impulsion par bit, une autre 1 ms apres si
+; le bit vaut 1.
+WBYTE:  push bc
+        ld c,8
+.bit:   call PULSE
+        rlc e
+        ld b,133
+        jr nc,.zero
+        call PULSE
+        ld b,1
+.zero:  djnz .zero
+        dec c
+        jr nz,.bit
+        pop bc
+        ret
+
+; Une impulsion et sa suite : 1 ms. Le bit 2 fait tourner le moteur.
+PULSE:  ld a,5
+        out (0FFH),a
+        ld b,11
+.h:     djnz .h
+        ld a,6
+        out (0FFH),a
+        ld b,11
+.l:     djnz .l
+        ld a,4
+        out (0FFH),a
+        ld b,106
+.w:     djnz .w
+        ret
+
+; Reprend une partie. Chaque coup est verifie : une bande abimee est refusee.
+LOAD:   ld hl,TLOAD
+        call CENTER
+        ld hl,TQUIT
+        ld de,VIDEO+9*64+20
+        call PUTS
+        ld a,4
+        out (0FFH),a
+        ld de,0
+.sync:  call RBIT
+        ld a,e
+        cp 0A5H
+        jr nz,.sync
+        ld (VIDEO+63),a         ; un signe : la bande est lue
+        ld hl,LINE
+        ld bc,HEADLEN
+        call RBLOCK
+        push de
+        ld hl,LINE
+        ld de,TMAGIC
+        ld b,12
+.name:  ld a,(de)
+        cp (hl)
+        jp nz,.bad
+        inc de
+        inc hl
+        djnz .name
+        pop de
+        ld a,(hl)               ; niveau
+        cp LEVELN
+        jp nc,.bad
+        ld bc,(LINE+17)
+        ld hl,MAXGAME
+        sbc hl,bc               ; retenue mise par CP : moins de MAXGAME coups
+        jp c,.bad
+        sla c
+        rl b
+        ld hl,GLIST
+        call RBLOCK
+        call RBYTE
+        xor a
+        out (0FFH),a
+        ld a,d
+        cp e
+        jp nz,.bad
+
+        ld hl,0
+        ld (PLYN),hl
+        call FAST
+        call NEWTT
+        call REPLAY
+.next:  ld hl,(PLYN)
+        ld de,(LINE+17)
+        or a
+        sbc hl,de
+        jr z,.done
+        call LEGALS
+        call VERDICT
+        or a
+        jp nz,.bad
+        ld hl,(PLYN)
+        add hl,hl
+        ld de,GLIST
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        call ISLEGAL
+        jp nz,.bad
+        ex de,hl
+        call DOMOVE
+        ld hl,(PLYN)
+        inc hl
+        ld (PLYN),hl
+        jr .next
+.done:  ld a,(LINE+12)
+        ld (LEVEL),a
+        ld a,(LINE+14)
+        and 30H
+        ld (HUMANS),a
+        ld a,(LINE+16)
+        and 1
+        ld (FLIP),a
+        ld a,14H
+        ld (CUR),a
+        jp SHOWALL
+.bad:   xor a
+        out (0FFH),a
+        call SLOW
+        ld hl,TBAD
+        call CENTER
+        call BUZZ
+        ld hl,DEMO1
+        ld (IDLE),hl
+        call WAITKEY
+        jp TITLE
+
+; BC octets lus en HL, ajoutes a la somme D. Rend BC nul.
+RBLOCK: ld a,b
+        or c
+        ret z
+        call RBYTE
+        ld (hl),e
+        inc hl
+        dec bc
+        call SUM
+        jr RBLOCK
+
+; Lit E, garde tout sauf A.
+RBYTE:  push bc
+        ld c,8
+.bit:   call RBIT
+        dec c
+        jr nz,.bit
+        pop bc
+        ret
+
+; Attend une impulsion et fait entrer le bit suivant dans E. BREAK abandonne.
+RBIT:   ld a,(3840H)
+        and 4
+        jp nz,TITLE
+        in a,(0FFH)
+        rla
+        jr nc,RBIT
+        ld b,65
+.p:     djnz .p
+        ld a,4                  ; oublie l'impulsion d'horloge
+        out (0FFH),a
+        ld b,118
+.d:     djnz .d
+        in a,(0FFH)
+        rla
+        rl e
+        ld a,4
+        out (0FFH),a
         ret
 
 ; ======================================================================
@@ -1272,6 +1520,12 @@ TOPLAY: ld a,(SIDE)
         ld hl,TBLACK
 .w:     call MSG1
         call CLEAR2
+        ld a,(SIDE)             ; au joueur seulement
+        ld hl,HUMANS
+        and (hl)
+        ld hl,TSAVER
+        ld de,PANEL+13*64
+        call nz,PUTS
         ld a,(RCHK)
         or a
         ret z
@@ -1640,17 +1894,27 @@ TPAGE:  DW VIDEO+8*64+8
         DB "C",0
         DW VIDEO+10*64+8
         DB "ENTER     COMMENCER",0
-        DW VIDEO+12*64+2
-        DB "FLECHES ET ENTER, OU LA CASE AU CLAVIER : E2 ENTER E4 ENTER",0
+        DW VIDEO+11*64+8
+        DB "L         REPRENDRE UNE PARTIE SUR CASSETTE",0
         DW VIDEO+13*64+2
-        DB "I IDEE   J JOUER A MA PLACE   R RETOUR   T TOURNER",0
+        DB "FLECHES ET ENTER, OU LA CASE AU CLAVIER : E2 ENTER E4 ENTER",0
         DW VIDEO+14*64+2
-        DB "N NIVEAU   BREAK ABANDONNER",0
+        DB "I IDEE   J JOUER A MA PLACE   R RETOUR   T TOURNER",0
+        DW VIDEO+15*64+2
+        DB "N NIVEAU   S SAUVER SUR CASSETTE   BREAK ABANDONNER",0
         DW 0
 TNAME:  DB "  DERNIER RANG",0
 TWAIT:  DB "UN INSTANT, SVP",0
 THELP1: DB " IDEE  RETOUR ",0
 THELP2: DB " JOUER TOURNER",0
+TSAVER: DB " SAUVER",0
+TSAVE:  DB "SAUVER SUR K7",0
+TREC:   DB "REC PUIS ENTER",0
+TWRITE: DB "ECRITURE",0
+TSAVED: DB "ENVOYEE SUR K7",0
+TLOAD:  DB "METTRE LA CASSETTE, PUIS PLAY",0
+TBAD:   DB "CASSETTE ILLISIBLE",0
+TMAGIC: DB "PARTIERANG  "
 TWHITE: DB "AUX BLANCS",0
 TBLACK: DB "AUX NOIRS",0
 TCHECK: DB "ECHEC AU ROI",0

@@ -272,7 +272,10 @@ impl App {
             return;
         };
         let Some(record) = &mut self.record else {
-            self.say("PERDU : ENFONCER REC AVANT CSAVE");
+            self.say(match cassette.kind {
+                Kind::Saved(_) => "PERDU : ENFONCER REC AVANT ENTER",
+                _ => "PERDU : ENFONCER REC AVANT CSAVE",
+            });
             return;
         };
         // Les données d'un programme arrivent en plusieurs fois.
@@ -629,6 +632,16 @@ impl App {
             return;
         }
         let (kind, command) = (cassette.kind.clone(), cassette.command.clone());
+        if let Kind::Saved(game) = &kind {
+            // C'est au jeu de la lire. PLAY la reprend du début, sauf en marche.
+            if !self.machine.tape_running() {
+                self.machine.rewind_tape();
+            }
+            if !self.power || at_ready(&self.machine) {
+                self.say(&format!("CHARGER D'ABORD LE JEU : {game}"));
+                return;
+            }
+        }
         self.machine.set_tape_stopped(false);
         self.play = true;
         if self.power && self.machine.tape_motor() {
@@ -637,7 +650,7 @@ impl App {
         if self.machine.tape_position() >= self.machine.tape_length() {
             self.machine.rewind_tape();
         }
-        if self.power && kind == Kind::Unknown {
+        if self.power && matches!(kind, Kind::Unknown | Kind::Saved(_)) {
             return; // des données : c'est au programme de les demander
         }
         if !self.power {
@@ -925,7 +938,12 @@ impl App {
                 "CLIQUER SUR POWER OU TAPER ENTER".into(),
             ),
             (None, None) if self.record.is_some() => {
-                ("CASSETTE VIERGE".into(), "TAPER CSAVE\"A\" ET ENTER".into())
+                let advice = if at_ready(&self.machine) {
+                    "TAPER CSAVE\"A\" ET ENTER"
+                } else {
+                    "PRETE A ENREGISTRER"
+                };
+                ("CASSETTE VIERGE".into(), advice.into())
             }
             (None, None) => ("PAS DE CASSETTE".into(), String::new()),
             (None, Some(cassette)) => (cassette.label.clone(), self.advice(cassette)),
@@ -964,6 +982,8 @@ impl App {
 
     fn advice(&self, cassette: &Inserted) -> String {
         match &cassette.kind {
+            // PLAY ne sert qu'une fois la lecture demandée au jeu.
+            Kind::Saved(game) if !self.machine.tape_motor() => format!("PARTIE: {game}"),
             _ if self.loading.is_none() && self.machine.tape_position() == 0 => {
                 "APPUYER SUR PLAY".into()
             }
@@ -974,6 +994,7 @@ impl App {
             }
             Kind::Basic(_) => "BASIC".into(),
             Kind::System(name) => format!("SYSTEM: {name}"),
+            Kind::Saved(game) => format!("PARTIE: {game}"),
             Kind::Unknown => "DONNEES".into(),
         }
     }

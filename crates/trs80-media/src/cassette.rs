@@ -9,6 +9,8 @@ use crate::{to_tape, Error, Keywords, Program, SYNC};
 const BASIC_HEADER: [u8; 3] = [0xD3; 3];
 const SYSTEM_HEADER: u8 = 0x55;
 const SYSTEM_NAME: usize = 6;
+/// Partie sauvée par un de nos jeux, suivie de son nom sur six caractères.
+const GAME_HEADER: &[u8] = b"PARTIE";
 const MIN_LEADER: usize = 16;
 
 /// Type de programme et nom enregistré sur la bande.
@@ -16,6 +18,8 @@ const MIN_LEADER: usize = 16;
 pub enum Kind {
     Basic(String),
     System(String),
+    /// Partie sauvée par ce jeu, qui seul sait la relire.
+    Saved(String),
     Unknown,
 }
 
@@ -57,6 +61,7 @@ impl Cassette {
         let (name, written) = match &self.kind {
             Kind::Basic(letter) => ("PROG", letter.as_str()),
             Kind::System(name) => ("SYSTEM", name.as_str()),
+            Kind::Saved(game) => ("PARTIE", game.as_str()),
             Kind::Unknown => ("DONNEES", ""),
         };
         // Le nom vient du programme : seuls lettres et chiffres vont dans
@@ -102,7 +107,8 @@ impl Cassette {
 
 impl Kind {
     /// Après l'amorce de zéros et la synchronisation viennent D3 D3 D3 et une
-    /// lettre pour le BASIC, ou 55 et six caractères pour le langage machine.
+    /// lettre pour le BASIC, 55 et six caractères pour le langage machine, ou
+    /// PARTIE et six caractères pour une partie sauvée.
     pub fn of(tape: &[u8]) -> Self {
         let leader = tape.iter().take_while(|b| **b == 0).count();
         let Some(header) = tape[leader..].strip_prefix(&[SYNC]) else {
@@ -118,12 +124,13 @@ impl Kind {
         if let Some(&[letter, ..]) = header.strip_prefix(&BASIC_HEADER) {
             return Self::Basic(char::from(letter).into());
         }
-        match header
-            .strip_prefix(&[SYSTEM_HEADER])
-            .and_then(|h| h.get(..SYSTEM_NAME))
-        {
-            Some(bytes) => Self::System(name(bytes)),
-            None => Self::Unknown,
+        let named = |prefix: &[u8]| header.strip_prefix(prefix)?.get(..SYSTEM_NAME);
+        if let Some(bytes) = named(&[SYSTEM_HEADER]) {
+            Self::System(name(bytes))
+        } else if let Some(bytes) = named(GAME_HEADER) {
+            Self::Saved(name(bytes))
+        } else {
+            Self::Unknown
         }
     }
 }

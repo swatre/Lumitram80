@@ -1,4 +1,6 @@
 ; Memoire de travail du moteur.
+; PSTDATA, a la fin du code, peut deborder sur PCACHE : ENGINIT le lit une seule
+; fois, avant que NEWTT ne vide PCACHE. Tout le reste doit finir avant 8600H.
 FRAMES  EQU 4400H               ; fiches des demi-coups
 STACK   EQU 51FEH
 PSTM    EQU 4000H               ; positions au milieu de partie, en finale

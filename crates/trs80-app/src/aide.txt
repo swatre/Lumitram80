@@ -101,6 +101,18 @@ I  une idée        R  reprendre un coup
 J  jouer pour moi  T  tourner l'échiquier
 N  niveau          Échap deux fois : abandonner
 
+- DERNIER RANG : garder une partie
+Sauver, quand c'est à vous de jouer :
+1. Taper S.
+2. Cliquer sur REC, puis taper ENTER.
+Un fichier est créé, par exemple PARTIE-RANG-01.CAS.
+
+Reprendre, même un autre jour, une fois le jeu chargé :
+1. À la page de titre, taper L.
+2. Taper F2, choisir la partie, ENTER, puis F3.
+
+La partie revient avec tous ses coups, le niveau et votre camp.
+
 - Ce qui se clique sur l'image
 Power          allumer, éteindre
 REC à EJECT    les six touches du magnétophone

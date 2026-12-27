@@ -36,6 +36,9 @@ Une fois les ROM en place : F2, choisir la cassette, ENTER, puis F3. La touche
 F1 explique les règles. Sans joueur, la machine joue seule au bout de deux
 minutes ; une touche l'arrête.
 
+DERNIER RANG garde vos parties : S puis REC et ENTER pour sauver, L à la page de
+titre pour reprendre.
+
 Pour ajouter les vôtres, déposez les fichiers (.cas, .bas, .cmd, .dsk, .zip)
 dans le dossier Cassettes, puis choisissez-les avec F2.
 

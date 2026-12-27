@@ -156,6 +156,8 @@ Sept niveaux : deux faciles, puis 2, 5, 15, 30 ou 60 secondes de réflexion au p
 
 Lancer : `F2`, `RANG.CAS`, `ENTER`, `F3`. Choisir une pièce puis sa case avec les flèches et `ENTER`, ou au clavier : `E2` `ENTER` `E4` `ENTER`. `I` donne une idée, `R` reprend un coup, `J` fait jouer la machine à votre place, `T` tourne l'échiquier, `N` change de niveau. Pendant la réflexion, `J` fait jouer tout de suite. `Échap`, deux fois, pour abandonner.
 
+**Garder une partie :** quand c'est à vous de jouer, `S`, un clic sur **REC**, puis `ENTER`. Une cassette `PARTIE-RANG-01.cas` est créée. Pour la reprendre, même un autre jour : charger le jeu, taper `L` à la page de titre, choisir la partie avec `F2`, puis `F3`. Elle revient avec tous ses coups. Une cassette abîmée est refusée.
+
 Il demande 48 Ko. Il n'a pas été essayé sur une vraie machine, où il jouerait bien plus faiblement.
 
 Les six jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
