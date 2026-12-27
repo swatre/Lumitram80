@@ -18,7 +18,7 @@ On allume avec le bouton Power, on glisse une cassette dans le magnétophone, on
 - **L'écran :** effet de tube cathodique, blanc ou vert, avec un zoom.
 - **Le clavier :** AZERTY pris en charge, chaque touche donne le caractère attendu.
 - **Une aide complète** à l'écran, en français, avec la touche `F1`.
-- **Treize jeux originaux offerts :** LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS, LE PLANCHER DES VACHES et DERNIER RANG, un jeu d'échecs.
+- **Quatorze jeux originaux offerts :** LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS, LE PLANCHER DES VACHES, CHEF-LIEU et DERNIER RANG, un jeu d'échecs.
 
 | Écrire en BASIC | Dessiner, en phosphore vert |
 |---|---|
@@ -240,6 +240,22 @@ Le jeu tourne à la vitesse d'origine, 1,77 MHz, sur un Model I de 16 Ko. Écrit
 
 Lancer : `F2`, `VACHES.CAS`, `ENTER`, `F3`. Haut pour chauffer, bas pour refroidir, gauche et droite pour pédaler, `Espace` pour lâcher la vache, `P` pour la pause, `M` pour la musique, `Échap` pour abandonner. Au titre, gauche et droite choisissent le tableau de départ : 1, 5 ou 9.
 
+## CHEF-LIEU
+
+![Une partie de CHEF-LIEU : le maire trace des rues et bâtit, les charrettes roulent, le bourg grandit](docs/images/chef.gif)
+
+Mai 1884 : vous voilà maire de Trifouilly. En mai 1904, le préfet choisira le chef-lieu : vous, ou Saint-Glinglin, le bourg d'à côté.
+
+Tracez des rues, donnez des terrains à bâtir, du travail, de l'eau, une halle, une école. Les maisons poussent d'elles-mêmes là où le quartier leur plaît, et déclinent là où il leur déplaît. Les ateliers donnent du travail, mais leur fumée chasse les beaux quartiers. En bas de l'écran, on lit ce qui manque à la case sous le curseur.
+
+Il faut aussi tenir la caisse, régler l'impôt, se méfier du feu et des crues, et répondre aux grincheux : une promesse tenue réjouit le bourg, une promesse oubliée se paie en mai. On vote tous les quatre ans, et les habitants deviennent plus exigeants avec le temps.
+
+La vallée est nouvelle à chaque partie. Le voisin est endormi, actif ou enragé. Sans compter les pauses, les vingt ans durent un quart d'heure, et la moitié en vitesse rapide.
+
+Le jeu tourne à la vitesse d'origine, 1,77 MHz, sur un Model I de 16 Ko. Écrit en assembleur Z80, il n'a pas encore été essayé sur une vraie machine.
+
+Lancer : `F2`, `CHEF.CAS`, `ENTER`, `F3`. Les flèches déplacent le curseur, une lettre choisit quoi bâtir, `Espace` bâtit. `ENTER` ouvre le catalogue, `B` la mairie, `S` change la vitesse, `P` met en pause, `Échap` abandonne. Au titre, gauche et droite choisissent le voisin.
+
 ## DERNIER RANG
 
 ![Une partie de DERNIER RANG : l'échiquier, les derniers coups et la réflexion de la machine](docs/images/rang.gif)
@@ -254,7 +270,7 @@ Lancer : `F2`, `RANG.CAS`, `ENTER`, `F3`. Choisir une pièce puis sa case avec l
 
 Il demande 48 Ko. Il n'a pas été essayé sur une vraie machine, où il jouerait bien plus faiblement.
 
-Les treize jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
+Les quatorze jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
 
 ## Limites connues
 
@@ -277,17 +293,17 @@ cargo run --release -p trs80-app
 | `crates/trs80-media` | Lecture et conversion des fichiers de programmes |
 | `crates/trs80-app` | La fenêtre, l'image et l'aide |
 | `crates/trs80-headless` | Version texte, pour les essais |
-| `jeux` | LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS, LE PLANCHER DES VACHES, DERNIER RANG et leur assembleur |
+| `jeux` | LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS, LE PLANCHER DES VACHES, CHEF-LIEU, DERNIER RANG et leur assembleur |
 | `installer` | Fabrication des fichiers à distribuer |
 
 Le processeur réussit les 67 épreuves de zexdoc et les 67 de zexall, avec le nombre de cycles exact. `cargo test` vérifie le cœur de l'émulateur. Les essais qui demandent les ROM ou des programmes protégés ne sont pas publiés.
 
 ## Licence
 
-Lumitram 80, LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS, LE PLANCHER DES VACHES et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
+Lumitram 80, LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS, LE PLANCHER DES VACHES, CHEF-LIEU et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
 
 Les bibliothèques utilisées ont leurs propres licences, jointes à chaque version distribuée.
 
-L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les treize jeux ont été écrits avec l'aide de Claude.
+L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les quatorze jeux ont été écrits avec l'aide de Claude.
 
 TRS-80 et Radio Shack sont des marques de leurs propriétaires. Ces noms ne servent ici qu'à dire quelle machine est imitée. Lumitram 80 est un projet indépendant, sans lien avec eux ni approuvé par eux.

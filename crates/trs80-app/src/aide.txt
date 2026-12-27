@@ -217,6 +217,30 @@ Reprendre, même un autre jour, une fois le jeu chargé :
 
 Il y a cinq fins. À la dernière page, A défait le dernier ordre.
 
+- CHEF-LIEU
+Taper F2, choisir CHEF.CAS, ENTER, puis F3.
+Flèches  aller       Espace  bâtir (garder : tracer une rue)
+ENTER    catalogue   B  mairie : comptes, impôt    P  pause
+S        vitesse     Échap  abandonner
+
+Une lettre choisit quoi bâtir : R rue, M maisons, A atelier...
+Tout doit toucher une rue qui mène à la mairie. Il faut autant
+de travail que de bras, puis de l'eau, une halle, une école, de
+la verdure. La rangée du bas dit ce qui manque sous le curseur.
+On vote en mai, tous les quatre ans : 50 d'humeur au moins.
+
+- CHEF-LIEU : devenir chef-lieu
+En mai 1904, le bourg au plus grand prestige l'emporte : le
+vôtre, ou celui du voisin, affiché après le vôtre. Il vient des
+habitants, de leur humeur, des belles maisons, des écoles, de la
+gare et du théâtre.
+
+Un an de dettes, et le préfet vous remplace. Une caserne arrête
+le feu. Une digue arrête l'eau, qui déborde parfois en mars.
+Promesse tenue, le bourg est content ; oubliée, il se fâche.
+Au titre, gauche et droite : voisin endormi, actif ou enragé.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
 - DERNIER RANG
 Taper F2, choisir RANG.CAS, ENTER, puis F3.
 
