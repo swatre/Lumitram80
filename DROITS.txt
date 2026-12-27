@@ -3,7 +3,8 @@ PORTÉE DE LA LICENCE
 La licence MIT du fichier LICENSE.txt couvre l'émulateur Lumitram 80 et les
 jeux LA NUÉE, FOND DE CALE, DERNIER RANG, QUI S'Y FROTTE, GARE AU GRISOU,
 MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX,
-DU TAC AU TAC, À PAS DE LOUP et LE PHARE NE RÉPOND PLUS. Elle ne couvre pas :
+DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS et
+LE PLANCHER DES VACHES. Elle ne couvre pas :
 
 - les ROM du TRS-80 et les programmes du commerce, qui restent protégés ;
 - les noms TRS-80 et Radio Shack, cités pour dire quelle machine est imitée :

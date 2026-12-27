@@ -18,7 +18,7 @@ On allume avec le bouton Power, on glisse une cassette dans le magnétophone, on
 - **L'écran :** effet de tube cathodique, blanc ou vert, avec un zoom.
 - **Le clavier :** AZERTY pris en charge, chaque touche donne le caractère attendu.
 - **Une aide complète** à l'écran, en français, avec la touche `F1`.
-- **Douze jeux originaux offerts :** LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS et DERNIER RANG, un jeu d'échecs.
+- **Treize jeux originaux offerts :** LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS, LE PLANCHER DES VACHES et DERNIER RANG, un jeu d'échecs.
 
 | Écrire en BASIC | Dessiner, en phosphore vert |
 |---|---|
@@ -226,6 +226,20 @@ Les textes, compressés, tiennent avec le jeu dans un Model I de 16 Ko, à la vi
 
 Lancer : `F2`, `PHARE.CAS`, `ENTER`, `F3`. Le chargement demande plus de quatre minutes à la vitesse d'époque ; `F4` l'accélère. `Espace` commence, `C` reprend une partie sauvée. `AIDE` rappelle l'essentiel.
 
+## LE PLANCHER DES VACHES
+
+![Une partie de LE PLANCHER DES VACHES : le ballon descend son crochet, soulève une vache qui se balance et la ramène au pré](docs/images/vaches.gif)
+
+La rivière déborde. Le troupeau s'est perché où il a pu : sur une butte, un toit, un wagon. Vous le ramenez au pré, une bête à la fois, au bout de la corde d'un ballon.
+
+Le ballon a de l'inertie, et la vache se balance dessous. Si elle cogne trop fort, elle se décroche. Le vent change avec l'altitude : des brins de paille le montrent. Pendant ce temps, l'eau monte. Une vache rattrapée nage et part avec le courant ; on peut encore la repêcher. Posée en douceur, elle rapporte 150 points. Lâchée de haut, elle est vexée, et n'en vaut que 50.
+
+Il y a douze tableaux, avec un clocher, un moulin, un pont coupé, des oies et un orage. Ils recommencent ensuite avec une crue plus vive.
+
+Le jeu tourne à la vitesse d'origine, 1,77 MHz, sur un Model I de 16 Ko. Écrit en assembleur Z80, il n'a pas encore été essayé sur une vraie machine.
+
+Lancer : `F2`, `VACHES.CAS`, `ENTER`, `F3`. Haut pour chauffer, bas pour refroidir, gauche et droite pour pédaler, `Espace` pour lâcher la vache, `P` pour la pause, `M` pour la musique, `Échap` pour abandonner. Au titre, gauche et droite choisissent le tableau de départ : 1, 5 ou 9.
+
 ## DERNIER RANG
 
 ![Une partie de DERNIER RANG : l'échiquier, les derniers coups et la réflexion de la machine](docs/images/rang.gif)
@@ -240,7 +254,7 @@ Lancer : `F2`, `RANG.CAS`, `ENTER`, `F3`. Choisir une pièce puis sa case avec l
 
 Il demande 48 Ko. Il n'a pas été essayé sur une vraie machine, où il jouerait bien plus faiblement.
 
-Les douze jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
+Les treize jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
 
 ## Limites connues
 
@@ -263,17 +277,17 @@ cargo run --release -p trs80-app
 | `crates/trs80-media` | Lecture et conversion des fichiers de programmes |
 | `crates/trs80-app` | La fenêtre, l'image et l'aide |
 | `crates/trs80-headless` | Version texte, pour les essais |
-| `jeux` | LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS, DERNIER RANG et leur assembleur |
+| `jeux` | LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS, LE PLANCHER DES VACHES, DERNIER RANG et leur assembleur |
 | `installer` | Fabrication des fichiers à distribuer |
 
 Le processeur réussit les 67 épreuves de zexdoc et les 67 de zexall, avec le nombre de cycles exact. `cargo test` vérifie le cœur de l'émulateur. Les essais qui demandent les ROM ou des programmes protégés ne sont pas publiés.
 
 ## Licence
 
-Lumitram 80, LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
+Lumitram 80, LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS, LE PLANCHER DES VACHES et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
 
 Les bibliothèques utilisées ont leurs propres licences, jointes à chaque version distribuée.
 
-L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les douze jeux ont été écrits avec l'aide de Claude.
+L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les treize jeux ont été écrits avec l'aide de Claude.
 
 TRS-80 et Radio Shack sont des marques de leurs propriétaires. Ces noms ne servent ici qu'à dire quelle machine est imitée. Lumitram 80 est un projet indépendant, sans lien avec eux ni approuvé par eux.

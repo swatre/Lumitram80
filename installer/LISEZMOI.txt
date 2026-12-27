@@ -23,7 +23,7 @@ fenêtre. Ils sont copiés dans le dossier ROM : ce n'est à faire qu'une fois.
 
 LES CASSETTES
 
-Douze jeux originaux sont fournis :
+Treize jeux originaux sont fournis :
 
   NUEE.CAS   LA NUÉE : défendez la récolte contre des insectes géants
   CALE.CAS   FOND DE CALE : chargez un navire sans le faire pencher
@@ -37,6 +37,7 @@ Douze jeux originaux sont fournis :
   TAC.CAS    DU TAC AU TAC : une balle, deux raquettes, et la machine en face
   LOUP.CAS   À PAS DE LOUP : la nuit, des haies, et un loup qui vous écoute
   PHARE.CAS  LE PHARE NE RÉPOND PLUS : une aventure à lire et à écrire, en 1911
+  VACHES.CAS LE PLANCHER DES VACHES : en ballon, sauvez un troupeau de la crue
 
 Une fois les ROM en place : F2, choisir la cassette, ENTER, puis F3. La touche
 F1 explique les règles. Sans joueur, la machine joue seule au bout de deux
@@ -72,10 +73,10 @@ LICENCE
 
 Ce programme et les jeux LA NUÉE, FOND DE CALE, DERNIER RANG, QUI S'Y FROTTE,
 GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX,
-DU TAC AU TAC, À PAS DE LOUP et LE PHARE NE RÉPOND PLUS sont gratuits, sous
-licence MIT : vous pouvez les utiliser, les copier, les modifier et les
-redistribuer, à condition de garder le fichier LICENSE.txt. Ils sont fournis
-sans garantie.
+DU TAC AU TAC, À PAS DE LOUP, LE PHARE NE RÉPOND PLUS et LE PLANCHER DES VACHES
+sont gratuits, sous licence MIT : vous pouvez les utiliser, les copier, les
+modifier et les redistribuer, à condition de garder le fichier LICENSE.txt. Ils
+sont fournis sans garantie.
 
 Les bibliothèques utilisées ont leurs propres licences : LICENCES-TIERS.txt et
 LICENCES-RUST.html.

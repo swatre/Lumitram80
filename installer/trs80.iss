@@ -68,6 +68,7 @@ Source: "..\jeux\verre\verre.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags
 Source: "..\jeux\tac\tac.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "..\jeux\loup\loup.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "..\jeux\phare\phare.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "..\jeux\vaches\vaches.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
 
 [Icons]
 Name: "{autoprograms}\{#Nom}"; Filename: "{app}\Lumitram80.exe"

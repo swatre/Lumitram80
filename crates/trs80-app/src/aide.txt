@@ -164,6 +164,19 @@ dit d'où viennent les pas du loup et les cris des agneaux.
 Au titre, gauche et droite : partir de la nuit 1, 3 ou 5.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
+- LE PLANCHER DES VACHES
+Taper F2, choisir VACHES.CAS, ENTER, puis F3.
+Haut, bas  chauffer, refroidir    Gauche, droite  pédaler
+Espace     lâcher la vache        P  pause    M  musique
+Échap      abandonner
+
+Descendre le crochet sur le dos d'une vache, puis la ramener au
+pré. Elle se balance : un choc trop fort la décroche. Le vent
+change avec l'altitude, l'eau monte et emporte les bêtes. Posée
+en douceur, une vache vaut 150 points ; vexée, 50. Un ballon
+offert tous les 5000. Au titre, flèches : tableau de départ.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
 = Les jeux de réflexion
 
 - LES OUBLIETTES
