@@ -152,6 +152,18 @@ Lever la planche juste avant la balle la fait partir fort.
 Au titre, gauche et droite choisissent la verrière de départ.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
+- DU TAC AU TAC
+Taper F2, choisir TAC.CAS, ENTER, puis F3.
+Haut, bas  votre raquette, à gauche
+P  pause           Échap  abandonner
+
+Le premier à onze points gagne. Le bord de la raquette renvoie
+la balle de biais, le milieu tout droit. Elle accélère au fil de
+l'échange.
+Au titre, gauche et droite choisissent le niveau, de 1 à 9.
+Battue, la machine passe au niveau suivant.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
 - DERNIER RANG
 Taper F2, choisir RANG.CAS, ENTER, puis F3.
 
