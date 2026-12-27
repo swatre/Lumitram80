@@ -18,7 +18,7 @@ On allume avec le bouton Power, on glisse une cassette dans le magnétophone, on
 - **L'écran :** effet de tube cathodique, blanc ou vert, avec un zoom.
 - **Le clavier :** AZERTY pris en charge, chaque touche donne le caractère attendu.
 - **Une aide complète** à l'écran, en français, avec la touche `F1`.
-- **Dix jeux originaux offerts :** LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC et DERNIER RANG, un jeu d'échecs.
+- **Onze jeux originaux offerts :** LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP et DERNIER RANG, un jeu d'échecs.
 
 | Écrire en BASIC | Dessiner, en phosphore vert |
 |---|---|
@@ -198,6 +198,20 @@ La machine a neuf niveaux. Elle ne triche pas : elle met un temps à réagir, co
 
 Lancer : `F2`, `TAC.CAS`, `ENTER`, `F3`. Flèches haut et bas pour la raquette, `P` pour la pause, `Échap` pour abandonner. Au titre, gauche et droite choisissent le niveau.
 
+## À PAS DE LOUP
+
+![Une nuit de À PAS DE LOUP : les haies du labyrinthe en 3D, la lune au bout d'une allée, puis la gueule du loup](docs/images/loup.gif)
+
+La nuit, vos agneaux se sont égarés dans un labyrinthe de haies. Vous le parcourez en 3D, à la première personne. Un loup y marche aussi.
+
+Il chasse à l'oreille, et parfois au flair. Courir s'entend de loin, marcher presque pas, rester immobile pas du tout. Vous l'entendez aussi : une flèche, en bas de l'écran, montre d'où viennent ses pas. Un caillou lancé au loin l'envoie voir ailleurs. S'il vous voit au bout d'une allée, il accourt : il faut le semer, et le souffle est compté.
+
+Quand tous les agneaux sont retrouvés, le portail s'ouvre. Il est toujours au nord, sous la lune. Les haies sont tirées au sort à chaque nouvelle nuit. Il y a huit nuits, puis elles recommencent avec un loup plus vif. Une nuit passée sans être vu vaut un berger de plus.
+
+La vue tourne librement, à environ dix images par seconde, à la vitesse d'origine, 1,77 MHz, sur un Model I de 16 Ko. Écrit en assembleur Z80, le jeu n'a pas encore été essayé sur une vraie machine.
+
+Lancer : `F2`, `LOUP.CAS`, `ENTER`, `F3`. Flèches pour marcher et tourner, `Espace` et haut pour courir, `Espace` et bas pour faire demi-tour, `ENTER` pour lancer un caillou, `P` pour la pause, `Échap` pour abandonner. Au titre, gauche et droite choisissent la nuit de départ : 1, 3 ou 5.
+
 ## DERNIER RANG
 
 ![Une partie de DERNIER RANG : l'échiquier, les derniers coups et la réflexion de la machine](docs/images/rang.gif)
@@ -212,7 +226,7 @@ Lancer : `F2`, `RANG.CAS`, `ENTER`, `F3`. Choisir une pièce puis sa case avec l
 
 Il demande 48 Ko. Il n'a pas été essayé sur une vraie machine, où il jouerait bien plus faiblement.
 
-Les dix jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
+Les onze jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
 
 ## Limites connues
 
@@ -235,17 +249,17 @@ cargo run --release -p trs80-app
 | `crates/trs80-media` | Lecture et conversion des fichiers de programmes |
 | `crates/trs80-app` | La fenêtre, l'image et l'aide |
 | `crates/trs80-headless` | Version texte, pour les essais |
-| `jeux` | LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, DERNIER RANG et leur assembleur |
+| `jeux` | LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP, DERNIER RANG et leur assembleur |
 | `installer` | Fabrication des fichiers à distribuer |
 
 Le processeur réussit les 67 épreuves de zexdoc et les 67 de zexall, avec le nombre de cycles exact. `cargo test` vérifie le cœur de l'émulateur. Les essais qui demandent les ROM ou des programmes protégés ne sont pas publiés.
 
 ## Licence
 
-Lumitram 80, LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
+Lumitram 80, LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DU TAC AU TAC, À PAS DE LOUP et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
 
 Les bibliothèques utilisées ont leurs propres licences, jointes à chaque version distribuée.
 
-L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les dix jeux ont été écrits avec l'aide de Claude.
+L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les onze jeux ont été écrits avec l'aide de Claude.
 
 TRS-80 et Radio Shack sont des marques de leurs propriétaires. Ces noms ne servent ici qu'à dire quelle machine est imitée. Lumitram 80 est un projet indépendant, sans lien avec eux ni approuvé par eux.

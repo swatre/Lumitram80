@@ -84,6 +84,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         ("oubli/oubli.cas", "oubli", 134.0, 180, 4.0),
         ("verre/verre.cas", "verre", 152.0, 180, 4.0),
         ("tac/tac.cas", "tac", 150.0, 180, 4.0),
+        ("loup/loup.cas", "loup", 159.0, 180, 4.0),
         ("echecs/rang.cas", "rang", 150.0, 60, 20.0),
     ];
     for group in demos.chunks(4) {

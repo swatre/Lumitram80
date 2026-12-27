@@ -164,6 +164,19 @@ Au titre, gauche et droite choisissent le niveau, de 1 à 9.
 Battue, la machine passe au niveau suivant.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
+- À PAS DE LOUP
+Taper F2, choisir LOUP.CAS, ENTER, puis F3.
+Flèches      marcher, reculer, tourner
+Espace       avec haut, courir ; avec bas, demi-tour
+ENTER        lancer un caillou, dont le bruit attire le loup
+P  pause     Échap  abandonner
+
+Retrouver les agneaux, puis sortir par le portail : au nord,
+sous la lune. Le loup entend courir de loin. En bas, une flèche
+dit d'où viennent les pas du loup et les cris des agneaux.
+Au titre, gauche et droite : partir de la nuit 1, 3 ou 5.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
 - DERNIER RANG
 Taper F2, choisir RANG.CAS, ENTER, puis F3.
 
