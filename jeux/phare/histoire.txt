@@ -1,0 +1,1006 @@
+# LE PHARE NE RÉPOND PLUS : l'histoire, les mots et les règles.
+#
+# histoire.py la traduit en histoire.asm, en capitales sans accents.
+#
+# DRAPEAUX  noms des faits à retenir, tous faux au départ.
+# LIEU nom [dehors] [noir] [tour] : TITRE, puis son texte et ses sorties.
+# OBJET nom @lieu [prenable [cache]] ["nom affiché"] : MOTS, puis son texte.
+#   Un objet prenable « cache » n'est pas listé tant qu'on ne l'a pas pris : le
+#   texte du lieu en parle déjà. Lieux spéciaux : rien, moi, dehors, tour,
+#   partout (dehors et dans la tour).
+# VERBE nom [*] : MOTS = "réponse par défaut". L'étoile demande un complément.
+# MOTS : début de mot, donc toutes ses formes ; avec un point, mot entier.
+# REGLE verbe complément | verbe complément... La première règle qui convient
+#   répond. Compléments : « - » aucun, « * » n'importe lequel.
+#   si      conditions, toutes nécessaires : drapeau, !drapeau, ici:lieu,
+#           a:objet (porté), !a:objet, vu:objet (porté ou présent), avec:objet
+#           (second complément), objet@lieu, a:17h50, hasard:n (n sur 256), dehors
+#   puis    actions, dans l'ordre : +drapeau, -drapeau, objet>lieu, prend:objet,
+#           va:lieu, points:n, son:nom, fait:verbe (relance l'ordre avec un
+#           autre verbe), nom:objet (change le complément), fin:n
+# « decrire » complète le texte du lieu ; « chaque » passe à chaque minute. Pour
+# elles, toutes les règles qui conviennent s'appliquent.
+# Dans un texte : / va à la ligne.
+
+DRAPEAUX copine porte trappe degrippe lampe-pleine lumiere bidon-plein
+DRAPEAUX buffet malle vareuse seau veilleuse depeche basse
+DRAPEAUX meche reservoir tourne rouge allume rhum verite libre noye inonde
+
+# ---------------------------------------------------------------- Les lieux
+
+LIEU cale dehors : LA CALE
+  Une rampe de granit, verte d'algues. Votre canot gît sur le flanc, ouvert en
+  deux. Au nord, un sentier grimpe vers la lande.
+  sorties nord=lande haut=lande
+
+LIEU lande dehors : LA LANDE
+  De l'herbe rase, couchée par le vent. Au nord, le phare se dresse, sans
+  lumière. À l'ouest, la grève. À l'est, un enclos de croix. La cale est au sud.
+  sorties sud=cale nord=cour est=cimetiere ouest=greve bas=cale
+
+LIEU cimetiere dehors : LE CIMETIERE DES NOYES
+  Des croix penchées, une plaque de marbre. À l'est, une chapelle basse tourne
+  le dos à la mer.
+  sorties ouest=lande est=chapelle entrer=chapelle
+
+LIEU chapelle : LA CHAPELLE
+  Quatre bancs, un autel, un navire en ex-voto. Cela sent la cire froide.
+  sorties ouest=cimetiere sortir=cimetiere
+
+LIEU greve dehors : LA GREVE
+  Des galets gros comme des têtes. Des traces de bottes descendent droit vers
+  l'ouest.
+  sorties est=lande ouest=estran
+
+LIEU estran dehors : LE FOND DE LA MER
+  De la roche nue, luisante de varech. D'ordinaire, il y a six mètres d'eau
+  ici. Les traces entrent dans une grotte, au nord.
+  sorties est=greve nord=grotte entrer=grotte
+
+LIEU grotte noir : LA GROTTE
+  Une salle de pierre, sonore comme une cloche. Au fond, un boyau monte dans la
+  roche.
+  sorties sud=estran sortir=estran haut=boyau
+
+LIEU boyau noir : LE BOYAU
+  Des marches étroites, usées par des bottes de contrebandiers. En haut, une trappe de fer. En bas, la mer respire.
+  sorties bas=grotte haut=cave
+
+LIEU cour dehors : LA COUR DU PHARE
+  Trois bâtisses serrées autour d'une citerne : la tour au nord, la maison à
+  l'est, la remise à l'ouest.
+  sorties sud=lande nord=pied est=cuisine ouest=remise
+
+LIEU cuisine : LA CUISINE
+  Une table mise pour un, un buffet, un poêle éteint. La pendule s'est arrêtée
+  à cinq heures dix. La chambre est à l'est.
+  sorties ouest=cour est=chambre sortir=cour
+
+LIEU chambre : LA CHAMBRE
+  Un lit au drap bien tiré, une malle, une photo au mur. Une vareuse pend à un
+  clou. Rien ne dit qu'on soit parti pour longtemps.
+  sorties ouest=cuisine sortir=cuisine
+
+LIEU remise : LA REMISE
+  Des filets, des outils rouillés, l'odeur du pétrole. Un gros tonneau à
+  robinet occupe le fond.
+  sorties est=cour sortir=cour
+
+LIEU pied noir tour : LE BAS DE LA TOUR
+  Une salle ronde. Une affiche est clouée près de l'escalier, qui monte vers le
+  feu et descend à la cave.
+  sorties sud=cour sortir=cour haut=veille bas=cave
+
+LIEU cave noir tour : LA CAVE
+  Les cuves de pétrole sont vides. Quelqu'un les a vidées exprès.
+  sorties haut=pied bas=boyau
+
+LIEU veille tour : LA CHAMBRE DE VEILLE
+  Le gardien passe ses nuits ici. Un bureau, un journal, une carte
+  marine épinglée, un poste de T.S.F. L'escalier continue vers le haut.
+  sorties bas=pied haut=lanterne
+
+LIEU lanterne tour : LA LANTERNE
+  Une cage de verre au sommet de la tour. L'optique, haute comme vous, entoure
+  un bec à pétrole et son réservoir. Dessous, la machine qui la fait tourner.
+  Une porte donne sur la galerie, à l'est.
+  sorties bas=veille est=galerie sortir=galerie
+
+LIEU galerie dehors tour : LA GALERIE
+  Un balcon de fer à trente mètres du sol. Le vent en veut à votre casquette. En
+  bas, la passe : un long bras de mer entre l'île et la côte.
+  sorties ouest=lanterne entrer=lanterne
+
+# ------------------------------------------- Ce que le texte d'un lieu précise
+
+REGLE decrire -
+  si ici:lande chevre@lande
+  "Une chèvre blanche vous regarde en mâchant."
+REGLE decrire -
+  si ici:chapelle !veilleuse
+  "Très haut, au bout d'une chaîne, pend une veilleuse de verre rouge."
+REGLE decrire -
+  si ici:chapelle veilleuse verre@chapelle
+  "Au bout de sa chaîne, la veilleuse rouge se balance à portée de main."
+REGLE decrire -
+  si ici:greve !basse
+  "Elles finissent dans l'eau : la mer est haute."
+REGLE decrire -
+  si ici:greve basse
+  "La mer s'est retirée, et elles continuent entre les rochers."
+REGLE decrire -
+  si ici:grotte anselme@grotte !libre
+  "Un vieil homme est couché là, une jambe prise sous une dalle."
+REGLE decrire -
+  si ici:grotte anselme@grotte libre
+  "Anselme s'est hissé sur une corniche, au sec."
+REGLE decrire -
+  si ici:cour !porte
+  "La porte de la tour est fermée."
+REGLE decrire -
+  si ici:cour porte
+  "La porte de la tour bat au vent."
+REGLE decrire -
+  si ici:cave !trappe
+  "Au sol, une trappe de fer, tenue par un gros verrou."
+REGLE decrire -
+  si ici:cave trappe
+  "Au sol, la trappe est ouverte sur un trou noir."
+REGLE decrire -
+  si ici:lanterne rouge
+  "Le verre rouge coiffe le bec."
+REGLE decrire -
+  si ici:lanterne tourne
+  "L'optique tourne sans bruit."
+REGLE decrire -
+  si ici:lanterne allume
+  "Le feu brûle."
+
+# ---------------------------------------------------------------- Les objets
+
+OBJET ordre @moi prenable "votre ordre de mission" : ORDRE MISSION LETTRE PAPIER
+  "Direction des Phares. Le feu de La Sourde est éteint depuis deux nuits.
+  Allez-y, et rallumez. Ce soir à 21 h 30, le paquebot Belle-Etoile prendra la
+  passe avec 112 passagers. Il compte sur ce feu."
+OBJET lampe @remise prenable "une lampe-tempête" : LAMPE TEMPETE LANTERNE FANAL
+  Une lampe de marin, faite pour le vent.
+OBJET bidon @remise prenable "un bidon" : BIDON PETROLE HUILE JERRICAN
+  Un bidon de fer, de cinq litres.
+OBJET barre @remise prenable "une barre à mine" : BARRE. MINE. LEVIER PINCE
+  Un bon levier. Avec cela, on soulèverait le monde.
+OBJET allumettes @cuisine prenable "des allumettes" : ALLUMET BOITE
+  Elles sont sèches. Sur cette île, c'est un trésor.
+OBJET couteau @cuisine prenable "un couteau" : COUTEAU LAME CANIF
+  Un couteau de pêcheur, affûté du matin.
+OBJET billet @cuisine prenable "un billet" : BILLET MOT. NOTE
+  "Si on me cherche : je descends sonder à mer basse, par la grève. J'ai fermé
+  la tour. Nanette garde la clef, et elle ne la donne pas à tout le monde.
+  Anselme."
+OBJET pain @rien prenable "un pain" : PAIN MICHE
+  Il a deux jours, et la dureté du granit.
+OBJET rhum @rien prenable "une bouteille de rhum" : RHUM BOUTEILLE ALCOOL FLACON
+  Du rhum. De quoi réveiller un mort, ou presque.
+OBJET tabac @rien prenable "une blague à tabac" : TABAC BLAGUE
+  Une blague de cuir, bien pleine. Le bord a été mâchonné.
+OBJET manivelle @rien prenable "une manivelle" : MANIVEL
+  Une lourde manivelle de fonte, à bout carré.
+OBJET meche @rien prenable "une mèche de toile" : MECHE BANDE TOILE
+  Elle boira bien le pétrole.
+OBJET longue-vue @rien prenable "une longue-vue" : LONGUE VUE JUMELLE LUNETTE
+  En cuivre. Il faudrait être en hauteur.
+OBJET clef @lande prenable cache "une grosse clef" : CLEF CLE.
+  Longue comme la main. Elle sent la chèvre.
+OBJET verre @chapelle prenable cache "un verre rouge" : VERRE ROUGE VEILLEUSE
+  Un manchon de verre épais, rouge comme une braise.
+OBJET drap @chambre prenable cache "un drap" : DRAP
+  Du lin épais, tissé serré.
+
+OBJET canot @cale : CANOT BARQUE EPAVE COQUE
+  La coque est ouverte de l'étrave au banc. Vous ne repartirez pas avec.
+OBJET mer @dehors : MER. EAU MAREE VAGUE HORIZON
+  Grise, courte, mauvaise.
+OBJET ciel @dehors : CIEL VENT NUAGE NUIT
+  Des nuages bas, qui courent vers la côte.
+OBJET passe @galerie : PASSE. BRISANT BANC ECUEIL PASSAGE
+  La nuit mange tout. Quelque chose blanchit, peut-être, au milieu.
+OBJET phare @partout : PHARE TOUR. FEU
+  Trente mètres de granit. En haut, les vitres sont noires.
+OBJET chevre @lande : CHEVRE NANETTE BIQUE COLLIER CLOCHETTE
+  Une vieille chèvre blanche aux yeux jaunes. À son collier pendent une
+  clochette et une grosse clef.
+OBJET croix @cimetiere : CROIX TOMBE PLAQUE MARBRE NOM
+  "Aux noyés des trois navires perdus en 1871, l'hiver où le banc de sable
+  marcha. Le feu brûlait pourtant."
+OBJET autel @chapelle : AUTEL EX. VOTO CROCHET NAVIRE
+  Derrière l'autel, un crochet au mur retient la chaîne de la veilleuse.
+OBJET bancs @chapelle : BANC
+  Quatre bancs, pour quarante noyés par siècle.
+OBJET chaine @chapelle : CHAINE POULIE
+  Elle passe dans une poulie, au plafond, et redescend jusqu'à un crochet.
+OBJET traces @greve : TRACE BOTTE PAS. GALET
+  Des bottes ferrées. Elles vont vers l'ouest. Aucune n'en revient.
+OBJET caverne @estran : GROTTE CAVERNE FALAISE
+  Une bouche noire. Quelqu'un tousse, à l'intérieur.
+OBJET varech @estran : VAREC ALGUE ROCHER ROCHE
+  Luisant, et glissant comme un remords.
+OBJET anselme @grotte : ANSELME GARDIEN HOMME VIEIL JAMBE
+  Le gardien est trempé, et blanc de froid. Une dalle lui tient la jambe. Il
+  serre une ligne de sonde contre lui.
+OBJET dalle @grotte : DALLE ROCHER ROCHE PIERRE BLOC
+  Deux cents kilos, à vue de nez.
+OBJET sonde @grotte : SONDE LIGNE PLOMB
+  Un plomb au bout d'une corde à noeuds. Le dernier noeud mouillé marque trois
+  brasses.
+OBJET citerne @cour : CITERNE PUITS MARGELLE
+  L'eau de pluie de l'île. Une corde y descend, bien tendue : quelque chose pèse
+  au bout.
+OBJET corde @cour : CORDE SEAU
+  Elle est tendue. Quelque chose pèse au bout.
+OBJET porte @cour : PORTE SERRURE
+  Du chêne clouté, et une serrure grosse comme le poing.
+OBJET maison @cour : MAISON
+  Pas de fumée.
+OBJET cabane @cour : REMISE. APPENTI
+  Un toit de tôle.
+OBJET table @cuisine : TABLE ASSIETTE COUVERT
+  Un bol, une cuiller, une chaise. Il n'attendait personne.
+OBJET buffet @cuisine : BUFFET ARMOIRE PLACARD TIROIR
+  Un buffet breton, fermé par un loquet.
+OBJET poele @cuisine : POELE CENDRE FOURNEAU
+  Froid. Il reste du papier dans la cendre.
+OBJET pendule @cuisine : PENDULE HORLOGE HEURE
+  Personne ne l'a remontée.
+OBJET lit @chambre : LIT. OREILLER
+  Étroit, au drap bien tiré.
+OBJET malle @chambre : MALLE COFFRE
+  Elle n'est pas fermée à clef.
+OBJET photo @chambre : PHOTO CADRE PORTRAIT MUR
+  Anselme, plus jeune, et une chèvre blanche, la tête dans sa poche. Au dos :
+  "Nanette et moi, 1908. Elle finit toujours mon tabac."
+OBJET vareuse @chambre : VAREUSE VESTE POCHE MANTEAU CLOU
+  Une vareuse bleue. Une poche est gonflée.
+OBJET tonneau @remise : TONNEAU ROBINET FUT. BARIL
+  Plein de pétrole. Le robinet goutte.
+OBJET filets @remise : FILET OUTIL
+  Rien qui serve encore.
+OBJET affiche @pied : AFFICHE REGLEMENT AVIS
+  "SIGNAUX DE NUIT. Feu blanc : la passe est libre, avancez. Feu rouge : danger,
+  jetez l'ancre et attendez le jour."
+OBJET escalier @tour : ESCALIER MARCHE.
+  Il y a cent vingt marches. On les sent toutes.
+OBJET trappe @cave : TRAPPE VERROU ROUILLE
+  Le verrou n'a pas servi depuis des années.
+OBJET dessous @boyau : TRAPPE VERROU MARCHE.
+  Le verrou est de l'autre côté.
+OBJET cuves @cave : CUVE RESERVE
+  Vides, essuyées. Du travail soigné.
+OBJET bureau @veille : BUREAU CHAISE
+  Des crayons bien taillés, en rang. Un homme d'ordre.
+OBJET journal @veille : JOURNAL REGISTRE LIVRE CAHIER
+  "11 novembre. Tempête d'ouest, la pire en trente ans. / 12. Les brisants ont
+  changé de voix. La T.S.F. n'émet plus. / 13. Éteint le feu moi-même. J'ai ôté
+  ce qu'il faut pour qu'on ne le rallume pas. J'irai sonder demain, pour être
+  sûr."
+OBJET carte @veille : CARTE EPINGLE CRAYON
+  La passe est franche : douze brasses, droit sous le feu. Mais au beau milieu,
+  on a tracé une croix au crayon, avec un point d'interrogation.
+OBJET tsf @veille : TSF RADIO POSTE CASQUE ECOUTEUR
+  Un poste à galène, son casque, et un émetteur dont les piles ont pris l'eau.
+OBJET optique @lanterne : OPTIQUE LENTILLE VITRE CAGE
+  Une ruche de cristal. Un feu gros comme le pouce s'y voit à vingt milles.
+OBJET bec @lanterne : BEC. BRULEUR
+  Un bec de cuivre, gros comme un pot à lait.
+OBJET reservoir @lanterne : RESERVOIR
+  Il est au pied du bec.
+OBJET machine @lanterne : MACHINE MECANIS ROUAGE POIDS
+  Une horlogerie. Un poids descend dans la tour et fait tourner l'optique. On
+  le remonte à la manivelle.
+OBJET navire @rien : NAVIRE PAQUEBOT BATEAU BELLE ETOILE
+  Une guirlande de lumières, à l'ouest. Il cherche votre feu.
+
+# ------------------------------------------------ Les verbes ; huit directions
+
+VERBE nord : N. NORD
+VERBE sud : S. SUD
+VERBE est : E. EST.
+VERBE ouest : O. OUEST W.
+VERBE haut : H. HAUT MONTE GRIMP GRAVI
+VERBE bas : B. BAS. DESCEN
+VERBE entrer : ENTR
+VERBE sortir : SORT DEHORS
+VERBE aller : ALLE PASSER VA. VAS. VAIS MARCH COURI RETOURN SUIV = "Dites une direction : nord, sud, est, ouest, haut ou bas."
+VERBE regarder : REGARD VOI R. = "?"
+VERBE examiner * : EXAMIN X. INSPECT OBSERV = "Rien de particulier."
+VERBE fouiller * : FOUILL CHERCH = "Vous ne trouvez rien de plus."
+VERBE prendre * : PREN PRIS. RAMASS EMPORT ATTRAP SAISI CUEILL = "Laissez cela où c'est."
+VERBE poser * : POSE LACHE JETE LANC LAISS DEPOS = "Vous ne l'avez pas."
+VERBE inventaire : I. INVENT = "?"
+VERBE ouvrir * : OUVR DEVERROUILL DEBLOQU = "Cela ne s'ouvre pas."
+VERBE fermer * : FERM VERROUILL = "Laissez cela comme c'est."
+VERBE lire * : LIRE LIS. = "Il n'y a rien à lire."
+VERBE allumer * : ALLUM RALLUM ENFLAMM BRULE = "Cela ne brûlera pas."
+VERBE eteindre * : ETEIN ETEIGN SOUFFL = "Ce n'est pas allumé."
+VERBE donner * : DONN OFFR TENDRE TENDS NOURRI MONTRE = "Personne n'en veut ici."
+VERBE mettre * : METT METS. MET. PLAC INSTALL COIFF RECOUVR ENFIL INTRODUI ACCROCH FIXE = "Cela n'irait pas."
+VERBE enlever * : ENLEV OTE RETIR DETACH DECROCH = "Cela tient bon."
+VERBE verser * : VERSE HUILE GRAISS VIDE = "Ce serait du gâchis."
+VERBE remplir * : REMPL = "Avec quoi ?"
+VERBE tirer * : TIRE HISSE HALE REMONTE = "Rien ne vient."
+VERBE pousser * : POUSS SOULEV DEPLAC LEVE BASCUL = "Cela ne bouge pas."
+VERBE tourner * : TOURN ACTIONN = "Cela ne tourne pas."
+VERBE couper * : COUP DECOUP TAILL DECHIR = "Vous n'y gagneriez rien."
+VERBE casser * : CASS FORCE FORCER ENFONC FRAPP BRISE TAPE TUE ATTAQU = "Vous êtes ici pour réparer, pas pour casser."
+VERBE parler : PARL QUESTIONN INTERROG DIRE DIS. DEMAND SALU BONJOUR = "Vos mots se perdent. Personne ne répond."
+VERBE crier : CRIE APPEL HURL = "Le vent vous rend votre voix, en plus petit."
+VERBE ecouter : ECOUT ENTEND = "Le vent, la mer. Et rien d'humain."
+VERBE attendre : ATTEN PATIENT Z. DORM REPOS ASSEO ASSIE = "?"
+VERBE manger * : MANG BOIRE BOIS. BUVE AVAL GOUT = "Vous n'en êtes pas là."
+VERBE nager : NAGE NAGER PLONG SAUT BAIGN = "Dans cette mer ? Vous tenez à la vie, même mal payée."
+VERBE utiliser * : UTILIS EMPLOY SERS. SERVIR = "Dites plutôt ce que vous voulez en faire."
+VERBE emettre : EMETT TRANSMETT TELEGRAPH APPELER SIGNAL REPOND = "Avec quoi ?"
+VERBE liberer * : LIBER DEGAG SECOUR = "Il n'y a personne à tirer de là."
+VERBE caresser * : CARESS EMBRASS TRAIRE = "Ce n'est pas le moment."
+VERBE prier : PRIE = "Cela ne peut pas nuire."
+VERBE reparer * : REPAR = "Il faudrait un chantier naval, ou un miracle."
+VERBE sauver : SAUV ENREGISTR = "?"
+VERBE charger : CHARG REPRENDRE = "?"
+VERBE annuler : ANNUL = "?"
+VERBE score : SCORE POINTS = "?"
+VERBE aide : AIDE HELP = "?"
+VERBE indice : INDIC CONSEIL = "?"
+VERBE quitter : QUIT FIN. RECOMMENC ABANDONN = "?"
+
+# Mots sans effet, puis TOUT, « dans », les pronoms et les séparateurs.
+PETITS CHAPELLE GREVE LANDE CAVE. CUISINE CHAMBRE COUR. CALE. ILE. SENTIER GALERIE BOYAU PLAGE MESSAGE UN. UNE. DES. DU. DE. D. AU. AUX. A. MON. MA. MES. SON. SA. SES. VOTRE SUR. AVEC. EN. VERS. SE. ME. M. S. J. JE. T. TE. LUI. VEUX VOUDRAI ALORS Y. PAR. POUR. CE. CET. CETTE. GROS PETIT GRAND VIEUX. BLANC FER. ICI. MARINE CONTRE JUSQU QU. QUE. NE. TRES. BIEN. VITE. DESSUS PLUS.
+TOUT TOUT TOUS.
+DEDANS DANS. SOUS. DERRIERE DEDANS
+PRONOMS LE. LA. LES. L.
+SEPARE PUIS. ET. ENSUITE
+
+# ---------------------------------------------------------------- Les règles
+
+# La mer et les passages.
+REGLE ouest *
+  si ici:greve !basse
+  "La mer couvre tout. Il faut attendre qu'elle descende."
+REGLE sud * | sortir *
+  si ici:grotte !basse
+  "La mer a bouché l'entrée."
+REGLE haut *
+  si ici:boyau !trappe
+  "La trappe est verrouillée de l'autre côté. Vous cognez. Personne ne vient."
+REGLE ouvrir dessous | pousser dessous | casser dessous
+  si !trappe
+  puis fait:haut
+REGLE bas *
+  si ici:boyau inonde
+  "La mer a tout pris."
+REGLE bas *
+  si ici:cave !trappe
+  "La trappe est fermée."
+REGLE nord * | ouvrir porte | mettre clef | tourner clef | utiliser clef
+  si ici:cour !porte a:clef
+  puis +porte son:porte points:5
+  "La clef tourne en criant. La porte cède, et la nuit de la tour vous souffle au
+  visage."
+REGLE nord * | ouvrir porte | pousser porte
+  si ici:cour !porte
+  "Fermée à clef. Du beau travail de serrurier."
+REGLE casser porte
+  si !porte
+  "Elle a tenu contre quarante hivers. Vous ne lui faites pas peur."
+REGLE ouvrir porte
+  "Elle est déjà ouverte."
+REGLE entrer -
+  si ici:cour
+  "La tour est au nord, la maison à l'est, la remise à l'ouest."
+REGLE entrer porte | entrer phare
+  si ici:cour
+  puis fait:nord
+REGLE entrer maison
+  puis fait:est
+REGLE entrer cabane
+  puis fait:ouest
+REGLE entrer caverne
+  puis fait:nord
+REGLE aller traces
+  puis fait:ouest
+
+# Lire, poser.
+REGLE lire ordre | lire billet | lire croix | lire affiche | lire journal | lire carte | lire photo
+  puis fait:examiner
+REGLE mettre *
+  si avec:table
+  puis fait:poser
+REGLE ecouter -
+  si ici:estran anselme@grotte
+  "On tousse, quelque part au nord."
+
+# Le canot, la mer.
+REGLE entrer canot | pousser canot
+  "Il coulerait avant vous."
+REGLE examiner mer
+  si navire@dehors
+  "Un navire approche, tous feux allumés."
+REGLE manger mer
+  "Elle est salée, comme tout ici."
+
+# Nanette.
+REGLE prendre clef | enlever clef | donner tabac
+  si vu:chevre !copine !a:tabac
+  "Nanette fait trois pas de côté, sans cesser de mâcher."
+REGLE prendre clef | enlever clef | tirer clef
+  si vu:chevre !copine
+  "Nanette s'écarte. Mais son nez reste tourné vers votre poche."
+REGLE prendre clef | enlever clef
+  si clef@lande copine
+  puis prend:clef points:5 son:cloche
+  "Nanette se laisse faire. Vous voilà portier."
+REGLE donner tabac | mettre tabac
+  si vu:chevre
+  puis tabac>rien +copine points:5 son:cloche
+  "Nanette avale le tout, cuir compris, et pose la tête contre votre hanche. Vous
+  êtes amis."
+REGLE donner ordre
+  si vu:chevre
+  puis ordre>rien son:cloche
+  "Elle mange votre ordre de mission. Vous n'avez plus d'ordres, et cela vous va
+  mieux que prévu."
+REGLE donner pain
+  si vu:chevre
+  "Elle le renifle, puis vous regarde avec pitié."
+REGLE poser clef | poser pain
+  si vu:chevre
+  "Pas sous le nez de Nanette."
+REGLE donner *
+  si vu:chevre
+  "Nanette n'en veut pas. C'est rare."
+REGLE prendre chevre | pousser chevre | tirer chevre
+  "On ne déplace pas Nanette."
+REGLE caresser chevre
+  puis son:cloche
+  "Elle ferme les yeux. Le vent paraît moins fort."
+REGLE parler chevre
+  puis son:cloche
+  "Elle vous écoute jusqu'au bout. C'est déjà beaucoup."
+REGLE examiner chevre
+  si copine !clef@lande
+  "Elle mâche. Vous préférez ne pas savoir quoi."
+REGLE chaque -
+  si copine dehors !ici:galerie vu:ordre hasard:12
+  puis ordre>rien son:cloche
+  "Nanette passe, et repart au trot. Avec votre ordre de mission."
+
+# La cour, la citerne.
+REGLE tirer corde | tirer citerne | fouiller citerne | prendre corde | fouiller corde
+  si !seau
+  puis +seau manivelle>cour points:5 son:poulie
+  "Le seau remonte. Dedans, pas d'eau : une manivelle de fonte, dans un chiffon
+  gras. Quelqu'un l'a cachée là."
+REGLE examiner corde | examiner citerne | tirer corde
+  si seau
+  "La corde pend, légère."
+
+# La remise, le pétrole, la lampe.
+REGLE verser bidon | mettre bidon
+  si avec:lampe
+  puis nom:lampe fait:remplir
+REGLE remplir bidon | ouvrir tonneau | tourner tonneau | mettre bidon
+  si ici:remise vu:bidon
+  puis +bidon-plein
+  "Le bidon se remplit en chantant."
+REGLE examiner bidon | fouiller bidon
+  si bidon-plein
+  "Il est plein de pétrole."
+REGLE examiner bidon | fouiller bidon
+  "Il est vide."
+REGLE remplir lampe
+  si ici:remise !lampe-pleine
+  puis +lampe-pleine points:5
+  "Vous remplissez la lampe."
+REGLE remplir lampe
+  si vu:bidon bidon-plein !lampe-pleine
+  puis +lampe-pleine points:5
+  "Vous remplissez la lampe."
+REGLE remplir lampe
+  si lampe-pleine
+  "Elle est pleine."
+REGLE allumer lampe
+  si lumiere
+  "Elle brûle déjà."
+REGLE allumer lampe
+  si !lampe-pleine
+  "La mèche fume, rougit et s'éteint. Il n'y a plus une goutte de pétrole."
+REGLE allumer lampe | allumer allumettes
+  si !a:allumettes
+  "Avec quoi ?"
+REGLE allumer lampe
+  puis +lumiere son:allumette
+  "La flamme hésite, puis se tient droite. On y voit."
+REGLE allumer allumettes
+  puis son:allumette
+  "Elle brûle le temps d'y penser."
+REGLE eteindre lampe
+  si lumiere
+  puis -lumiere
+  "Vous soufflez la lampe."
+REGLE allumer tonneau | allumer bidon
+  "Ce serait un très grand feu, et le dernier."
+
+# La maison.
+REGLE ouvrir buffet | fouiller buffet
+  si !buffet
+  puis +buffet pain>cuisine rhum>cuisine son:porte
+  "Un pain, et une bouteille de rhum."
+REGLE ouvrir malle | fouiller malle
+  si !malle
+  puis +malle longue-vue>chambre points:5 son:porte
+  "Des chemises, des lettres ficelées et, dessous, une longue-vue."
+REGLE fouiller vareuse | ouvrir vareuse
+  si !vareuse
+  puis +vareuse tabac>chambre
+  "D'une poche tombe une blague à tabac."
+REGLE examiner vareuse
+  si vareuse
+  "Les poches sont vides."
+REGLE fouiller poele | ouvrir poele | lire poele
+  si !depeche
+  puis +depeche points:5 fait:fouiller
+REGLE fouiller poele | ouvrir poele | lire poele
+  "Dans la cendre, un brouillon de dépêche à demi brûlé : / "...BANC A MARCHE...
+  EN PLEIN DANS LA PASSE... MON FEU LES Y MENE TOUT DROIT... REPONDEZ...""
+REGLE allumer poele
+  "Vous vous chaufferez plus tard."
+REGLE fouiller lit
+  "Dessous, une paire de chaussons, bien rangés."
+REGLE couper drap | couper lit
+  si vu:drap a:couteau
+  puis drap>rien prend:meche points:5 son:tissu
+  "Pardon, Anselme. Vous taillez une longue bande et la roulez : cela fera une
+  mèche."
+REGLE couper drap | couper lit
+  si vu:drap
+  "La toile de marin ne se déchire pas. Il faudrait une lame."
+REGLE enlever drap
+  si drap@chambre
+  puis fait:prendre
+REGLE tourner pendule | tirer pendule
+  "Elle bat trois fois, et s'arrête. Il est trop tard, ou trop tôt."
+REGLE manger pain
+  si vu:pain
+  puis pain>rien
+  "Dur comme l'île. Vous le mangez quand même."
+REGLE manger rhum
+  "Une gorgée. Le froid recule d'un pas."
+REGLE manger tabac
+  "Il en reste à Nanette. Laissez-le-lui."
+REGLE attendre lit
+  "Pas ce soir."
+
+# La chapelle.
+REGLE prendre verre | enlever verre | tirer verre
+  si ici:chapelle !veilleuse
+  "Elle pend à quatre mètres du sol."
+REGLE enlever chaine | tirer chaine | prendre chaine | enlever autel
+  si !veilleuse
+  puis +veilleuse son:poulie
+  "Vous décrochez la chaîne. La veilleuse descend en grinçant, jusqu'à votre
+  main."
+REGLE enlever chaine | tirer chaine
+  "C'est déjà fait."
+REGLE prendre verre | enlever verre
+  si verre@chapelle
+  puis prend:verre points:10
+  "Vous dégagez le verre de sa monture. Pardon, dites-vous à tout hasard."
+REGLE poser verre
+  si ici:chapelle
+  "Vous pourriez encore en avoir besoin."
+REGLE prier -
+  si ici:chapelle
+  "Vous demandez une mer calme. On verra."
+
+# La tour.
+REGLE ouvrir trappe | tirer trappe | tourner trappe
+  si trappe
+  "Elle est ouverte."
+REGLE verser bidon | mettre bidon | verser trappe
+  si ici:cave !trappe bidon-plein vu:bidon
+  puis +degrippe
+  "Le pétrole mange la rouille du verrou en grésillant."
+REGLE ouvrir trappe | tirer trappe | pousser trappe | tourner trappe
+  si degrippe
+  puis +trappe points:5 son:trappe
+  "Le verrou glisse. La trappe se lève, et une haleine de marée monte du trou."
+REGLE ouvrir trappe | tirer trappe | pousser trappe
+  si ici:cave !trappe a:barre avec:barre
+  puis fait:casser
+REGLE casser trappe | utiliser barre | mettre barre | pousser barre
+  si ici:cave !trappe a:barre
+  puis +trappe points:5 son:trappe
+  "Au troisième coup de barre, le verrou saute. Une haleine de marée monte du
+  trou."
+REGLE ouvrir trappe | tirer trappe | pousser trappe | casser trappe | tourner trappe
+  "Le verrou est soudé par la rouille. Il ne bouge pas d'un cheveu."
+REGLE ecouter - | ecouter tsf | prendre tsf | utiliser tsf | allumer tsf
+  si ici:veille
+  puis son:morse
+  "Vous coiffez le casque. Très loin, du morse : / "BELLE-ETOILE A LA SOURDE.
+  SERONS DEVANT LA PASSE A 21 H 30. FEU BLANC, ET NOUS ENTRONS. REPONDEZ.""
+REGLE parler tsf | emettre * | reparer tsf | crier tsf
+  si ici:veille
+  "L'émetteur est noyé. On reçoit, on ne répond pas."
+REGLE enlever carte | prendre carte | prendre journal
+  "Lisez, mais laissez."
+
+# Le feu.
+REGLE mettre meche | mettre bec
+  si ici:lanterne a:meche
+  puis meche>rien +meche
+  "La mèche se loge dans le bec comme si elle y était née."
+REGLE remplir reservoir | verser bidon | mettre bidon
+  si ici:lanterne vu:bidon bidon-plein
+  puis +reservoir
+  "Vous versez la moitié du bidon dans le réservoir. Le bec s'imbibe."
+REGLE remplir reservoir | verser bidon | mettre bidon
+  si ici:lanterne vu:bidon
+  "Le bidon est vide."
+REGLE tourner machine
+  si tourne
+  "Le poids est en haut. Elle tournera jusqu'à l'aube."
+REGLE tourner machine
+  si a:manivelle
+  puis +tourne manivelle>rien points:5 son:machine
+  "Cent vingt tours de manivelle. Le poids remonte, et l'optique se met à
+  tourner sur son bain de mercure."
+REGLE tourner machine | examiner machine
+  si !tourne
+  "Pour remonter le poids, il manque la manivelle. On l'a ôtée avec soin."
+REGLE mettre verre | mettre bec
+  si ici:lanterne a:verre allume
+  puis verre>lanterne +rouge
+  "Vous coiffez la flamme. D'un coup, la mer rougit."
+REGLE mettre verre | mettre bec
+  si ici:lanterne a:verre
+  puis verre>lanterne +rouge
+  "Le verre rouge coiffe le bec, comme fait pour lui."
+REGLE prendre verre | enlever verre
+  si ici:lanterne rouge allume
+  puis prend:verre -rouge
+  "Vous ôtez le verre rouge. Le feu redevient blanc."
+REGLE prendre verre | enlever verre
+  si ici:lanterne rouge
+  puis prend:verre -rouge
+  "Vous reprenez le verre rouge."
+REGLE examiner bec | examiner reservoir
+  si allume
+  "La flamme est haute et droite."
+REGLE examiner bec
+  si !meche
+  "Il manque la mèche. On l'a retirée proprement, sans rien abîmer."
+REGLE examiner reservoir | examiner bec
+  si !reservoir
+  "Le réservoir est à sec. On l'a même essuyé."
+REGLE examiner bec | examiner reservoir
+  "Tout est prêt à brûler."
+REGLE allumer phare
+  si !ici:lanterne
+  "Le feu est là-haut, dans la lanterne."
+REGLE allumer optique | allumer phare | allumer reservoir | allumer meche
+  si ici:lanterne
+  puis nom:bec fait:allumer
+REGLE verser reservoir
+  puis nom:bidon fait:verser
+REGLE remplir bec
+  puis nom:reservoir fait:remplir
+REGLE eteindre phare | eteindre optique
+  si ici:lanterne
+  puis nom:bec fait:eteindre
+REGLE mettre manivelle | tourner manivelle | tirer machine | utiliser manivelle | tourner optique
+  si ici:lanterne
+  puis nom:machine fait:tourner
+REGLE allumer bec
+  si allume
+  "Il brûle déjà."
+REGLE allumer bec
+  si !meche
+  puis fait:examiner
+REGLE allumer bec
+  si !reservoir
+  puis fait:examiner
+REGLE allumer bec
+  si !a:allumettes
+  "Avec quoi ?"
+REGLE allumer bec
+  si !tourne
+  puis son:allumette
+  "La flamme monte. Mais l'optique ne tourne pas : elle éclaire la lande, et la
+  mer n'en voit rien. Vous soufflez, pour garder le pétrole."
+REGLE allumer bec
+  si rouge
+  puis +allume son:feu
+  "La flamme monte derrière le verre. Un long faisceau rouge se met à tourner sur
+  la mer. Au large, on sait ce que cela veut dire."
+REGLE allumer bec
+  puis +allume son:feu
+  "La flamme monte, et un grand faisceau blanc balaie la mer. C'est beau. Vous
+  avez obéi à l'ordre. / Alors pourquoi Anselme avait-il tout démonté ?"
+REGLE eteindre bec
+  si allume
+  puis -allume
+  "Vous soufflez. La mer redevient noire."
+REGLE examiner phare
+  si allume rouge
+  "Là-haut, le feu rouge tourne."
+REGLE examiner phare
+  si allume
+  "Là-haut, le feu blanc tourne."
+
+# La galerie et la longue-vue.
+REGLE examiner longue-vue | utiliser longue-vue | fouiller longue-vue
+  si ici:galerie a:longue-vue
+  "Au beau milieu de la passe, la mer se casse et blanchit : des brisants. La
+  carte n'en montre aucun."
+REGLE utiliser longue-vue | fouiller longue-vue
+  "D'ici, vous ne voyez que de l'eau. Il faudrait être en hauteur."
+REGLE examiner mer
+  si ici:galerie
+  puis nom:passe fait:examiner
+REGLE examiner passe
+  si allume
+  "Votre feu passe sur la mer et montre, en plein milieu, des brisants."
+REGLE examiner passe
+  si a:longue-vue
+  puis nom:longue-vue fait:examiner
+REGLE nager *
+  si ici:galerie
+  "Trente mètres. Non."
+
+# Anselme.
+REGLE parler anselme | parler - | examiner anselme
+  si vu:anselme libre
+  ""Filez là-haut ! dit Anselme. Je monterai à mon pas.""
+REGLE parler anselme | parler - | crier anselme
+  si vu:anselme !rhum
+  ""Le banc... dit-il. Le banc..." / Ses dents claquent trop fort pour la suite."
+REGLE donner rhum | verser rhum
+  si vu:anselme !rhum
+  puis +rhum points:5
+  "Il boit, tousse, et revient de loin. Il a l'air de vouloir parler."
+REGLE donner rhum
+  si vu:anselme
+  ""Gardez-en pour vous." "
+REGLE donner pain
+  si vu:anselme
+  ""Merci. Plus tard." "
+REGLE parler anselme | parler -
+  si vu:anselme !verite
+  puis +verite points:10
+  ""Vous n'avez pas rallumé, au moins ? Le banc a marché, il est en plein dans la
+  passe. Un feu blanc, et ils viennent droit dessus. Alors j'ai tout démonté. / Il
+  leur faut du rouge. Du rouge, et ils jettent l'ancre. Voyez à la chapelle.""
+REGLE parler anselme | parler -
+  si vu:anselme
+  ""Du rouge ! Un verre rouge, sur le bec. Et tirez-moi de là." "
+REGLE mettre barre | utiliser barre | pousser barre | pousser dalle | tirer dalle | casser dalle | prendre dalle | enlever dalle | sauver anselme | tirer anselme | prendre anselme | aide anselme
+  si vu:anselme !libre
+  puis fait:liberer
+REGLE liberer *
+  si vu:anselme !libre a:barre
+  puis +libre points:15 son:trappe
+  "Vous glissez la barre sous la dalle et pesez de tout votre poids. Elle bouge
+  d'un doigt. C'est assez : il arrache sa jambe et se hisse au sec. / "Je monterai
+  à mon pas. Le feu, vite !""
+REGLE liberer *
+  si vu:anselme !libre
+  "La dalle pèse plus que vous deux. Il faudrait un levier."
+
+# Ce qui arrive avec l'heure.
+REGLE chaque -
+  si a:17h50 dehors
+  "Le dernier jour s'en va."
+REGLE chaque -
+  si a:18h15
+  puis +basse
+REGLE chaque -
+  si a:18h15 dehors
+  puis son:vague
+  "Le ressac change de voix : la mer se retire."
+REGLE chaque -
+  si a:20h00 dehors
+  puis son:vague
+  "La mer remonte."
+REGLE chaque -
+  si a:20h15
+  puis -basse
+REGLE chaque -
+  si a:20h15 ici:estran
+  puis son:vague fin:5
+REGLE chaque -
+  si a:20h40 ici:grotte
+  puis son:vague
+  "L'eau entre dans la grotte. Elle monte vite."
+REGLE chaque -
+  si a:20h50
+  puis +inonde
+REGLE chaque -
+  si a:20h50 !libre
+  puis +noye anselme>rien
+REGLE chaque -
+  si a:20h50 ici:grotte noye
+  puis va:boyau son:vague
+  "Une lame vous jette dans le boyau. Vous appelez. En bas, personne ne répond
+  plus."
+REGLE chaque -
+  si a:20h50 ici:grotte
+  puis va:boyau son:vague
+  "La mer envahit la grotte. Anselme vous pousse dans le boyau, et vous suit."
+REGLE chaque -
+  si a:20h50 libre
+  puis anselme>rien
+REGLE chaque -
+  si a:21h10
+  puis navire>dehors son:sirene
+  "Une sirène, au large. Le paquebot approche."
+REGLE chaque -
+  si a:21h10 allume !rouge
+  "Il voit votre feu blanc. Il ne ralentit pas."
+REGLE chaque -
+  si a:21h30 !allume
+  puis fin:1
+REGLE chaque -
+  si a:21h30 allume !rouge
+  puis fin:2
+REGLE chaque -
+  si a:21h30 allume rouge !libre
+  puis points:10 fin:3
+REGLE chaque -
+  si a:21h30 allume rouge libre
+  puis points:10 fin:4
+
+# Les coups de pouce, du premier au dernier.
+REGLE indice -
+  si !porte !copine !a:tabac
+  "La clef est au cou de la chèvre. Qu'aime-t-elle ? La photo le dit, dans
+  la chambre. Et la vareuse a des poches."
+REGLE indice -
+  si !porte !copine
+  "Donnez donc ce tabac à Nanette."
+REGLE indice -
+  si !porte
+  "Prenez la clef de Nanette, et ouvrez la tour, au nord de la cour."
+REGLE indice -
+  si !lumiere
+  "Il fait noir dans la tour. La lampe et le pétrole sont dans la remise, les
+  allumettes dans la cuisine."
+REGLE indice -
+  si !libre !noye !basse
+  "Les traces, sur la grève, mènent à une grotte. Attendez la mer basse, ou
+  passez par la cave : un verrou rouillé aime le pétrole."
+REGLE indice -
+  si !libre !noye !a:barre
+  "On ne soulève pas une dalle à mains nues. Voyez la remise."
+REGLE indice -
+  si !libre !noye
+  "La mer est basse : suivez les traces, sur la grève. Une barre et du rhum
+  serviront."
+REGLE indice -
+  si !tourne !seau
+  "La corde de la citerne est bien tendue."
+REGLE indice -
+  si !tourne
+  "La manivelle remonte la machine, dans la lanterne."
+REGLE indice -
+  si !meche
+  "Une mèche, c'est du tissu. Un drap et un couteau y suffiraient."
+REGLE indice -
+  si !reservoir
+  "Le réservoir de la lanterne est à sec. Remplissez le bidon."
+REGLE indice -
+  si !rouge
+  "Feu blanc : la passe est libre. L'est-elle ? Lisez l'affiche et la carte, puis
+  cherchez du rouge."
+REGLE indice -
+  si !allume
+  "Tout est en place. Allumez le feu."
+REGLE indice -
+  "Il ne reste qu'à attendre le navire."
+
+# ---------------------------------------------------------------- Les textes
+
+MESSAGE intro
+  Novembre 1911. Le phare de La Sourde est éteint depuis deux nuits, et son
+  gardien ne répond plus. On vous envoie voir. / Une lame vient de vous jeter sur
+  l'île. Il est cinq heures et demie. Le paquebot passe à neuf heures et demie. /
+  Tapez vos ordres : OUVRIR LA PORTE. AIDE en dit plus.
+MESSAGE aide
+  Un verbe, un nom : PRENDRE LAMPE, DONNER LE PAIN A LA CHEVRE. /
+  N, S, E, O, HAUT, BAS : marcher. I : ce que vous portez. /
+  EXAMINER et FOUILLER servent souvent. Un ordre prend une minute, ATTENDRE dix. /
+  ANNULER défait le dernier ordre. SAUVER et CHARGER : sur cassette. /
+  INDICE donne un coup de pouce. FIN abandonne.
+MESSAGE pardon
+  Pardon ?
+MESSAGE inconnu
+  Je ne connais pas le mot
+MESSAGE absent
+  Vous ne voyez pas cela ici.
+MESSAGE noir
+  Il fait trop noir.
+MESSAGE lieu-noir
+  Il fait noir comme au fond d'un puits. Sans lumière, vous ne pouvez que
+  rebrousser chemin.
+MESSAGE mur
+  On ne passe pas par là.
+MESSAGE quoi
+  Quoi donc ?
+MESSAGE pris
+  Vous prenez :
+MESSAGE pose
+  Vous posez :
+MESSAGE deja
+  Vous l'avez déjà.
+MESSAGE rien
+  rien.
+MESSAGE portez
+  Vous portez :
+MESSAGE voyez
+  Vous voyez :
+MESSAGE sorties
+  Sorties :
+MESSAGE allumee
+  (allumée)
+MESSAGE annule
+  Rien ne s'est passé.
+MESSAGE pas-annule
+  On ne remonte pas plus loin.
+MESSAGE temps
+  Vous attendez.
+MESSAGE points
+  points
+MESSAGE score
+  Points sur 100 :
+MESSAGE indices
+  indices demandés :
+MESSAGE abandon
+  Abandonner ? O/N
+MESSAGE rec
+  Cassette neuve, touche REC, puis ENTER.
+MESSAGE ecrit
+  La partie s'enregistre...
+MESSAGE sauve
+  C'est sur la cassette.
+MESSAGE play
+  Mettez la cassette, puis PLAY. BREAK renonce.
+MESSAGE illisible
+  Cassette illisible.
+MESSAGE charge
+  Partie reprise.
+MESSAGE recommencer
+  ESPACE : le titre.%%%A : annuler le dernier ordre.
+MESSAGE commencer
+  ESPACE POUR COMMENCER%%%%%%%%%C : REPRENDRE UNE PARTIE
+MESSAGE sous-titre
+  N E%%% R E P O N D%%% P L U S
+MESSAGE demo
+  examiner canot / nord / examiner chevre / prendre clef / nord / examiner citerne / nord / est / lire billet / ouvrir buffet / prendre rhum / est / regarder photo / inventaire
+
+MESSAGE fin1
+  21 h 30. Un paquebot illuminé cherche, dans le noir, un feu qui n'est pas là. Il
+  hésite, vire, et trouve le banc. On entend le choc jusqu'ici. / LE PHARE N'A PAS
+  REPONDU.
+MESSAGE fin2
+  21 h 30. Feu blanc : la passe est libre. La Belle-Etoile vient droit dessus, à
+  pleine vapeur. Le banc l'attend au milieu. Voilà pourquoi Anselme avait tout
+  démonté. / LE PHARE A REPONDU. IL A MENTI.
+MESSAGE fin3
+  21 h 30. Un feu rouge ! Le capitaine stoppe et jette l'ancre. À l'aube, 112
+  passagers découvrent les brisants, à deux encablures. / La casquette d'Anselme
+  revient avec la marée. / LE PHARE A REPONDU. PAS SON GARDIEN.
+MESSAGE fin4
+  21 h 30. Un feu rouge ! Le capitaine stoppe et jette l'ancre. À l'aube, 112
+  passagers découvrent les brisants, à deux encablures. / Anselme est monté à son
+  pas. Il regarde le feu, puis vous, puis la chèvre qui mange votre casquette. /
+  "Nanette, on a de la visite." / LE PHARE REPOND DE NOUVEAU.
+MESSAGE fin5
+  La mer revient d'un seul coup, plus vite qu'un cheval. Vous courez bien, mais
+  elle court mieux. / LA SOURDE NE REND PERSONNE.

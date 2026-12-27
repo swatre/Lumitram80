@@ -6,6 +6,8 @@ use std::hash::Hash;
 use trs80_core::keyboard::{key_for_char, Key};
 use trs80_core::{Trs80, CLOCK_HZ};
 
+use crate::text::without_accent;
+
 /// Durée minimale d'appui : la ROM filtre les contacts plus courts.
 const MIN_HOLD: u64 = CLOCK_HZ as u64 / 20;
 
@@ -35,7 +37,10 @@ impl PcKey {
             // La flèche haut est aussi le signe puissance du BASIC.
             Self::Char('^' | '[') => return Some((Key::UP, Some(false))),
             Self::Char(' ') => Key::SPACE,
-            Self::Char(c) => return key_for_char(c).map(|(key, shift)| (key, Some(shift))),
+            Self::Char(c) => {
+                let (key, shift) = key_for_char(without_accent(c))?;
+                return Some((key, Some(shift)));
+            }
             Self::Enter => Key::ENTER,
             Self::Escape => Key::BREAK,
             Self::Home => Key::CLEAR,

@@ -10,23 +10,30 @@ pub const FULL_BLOCK: char = '\u{BF}';
 /// Bande horizontale au milieu de la cellule.
 pub const MIDDLE_BLOCK: char = '\u{8C}';
 
+/// La machine n'a pas d'accents : la capitale simple, ou le caractère tel quel.
+pub fn without_accent(c: char) -> char {
+    match c {
+        'à' | 'â' | 'ä' | 'À' | 'Â' | 'Ä' => 'A',
+        'ç' | 'Ç' => 'C',
+        'é' | 'è' | 'ê' | 'ë' | 'É' | 'È' | 'Ê' | 'Ë' => 'E',
+        'î' | 'ï' | 'Î' | 'Ï' => 'I',
+        'ô' | 'ö' | 'Ô' | 'Ö' => 'O',
+        'ù' | 'û' | 'ü' | 'Ù' | 'Û' | 'Ü' => 'U',
+        '’' => '\'',
+        _ => c,
+    }
+}
+
 /// Codes TRS-80 d'un texte : capitales sans accents, `?` pour ce qui n'existe
 /// pas. Les caractères 0x80 à 0xBF sont les blocs graphiques.
 pub fn codes(text: &str) -> impl Iterator<Item = u8> + '_ {
-    text.chars().map(|c| match c {
+    text.chars().map(|c| match without_accent(c) {
         '\u{80}'..='\u{BF}' => c as u8,
-        'à' | 'â' | 'ä' | 'À' | 'Â' => b'A',
-        'ç' | 'Ç' => b'C',
-        'é' | 'è' | 'ê' | 'ë' | 'É' | 'È' | 'Ê' => b'E',
-        'î' | 'ï' | 'Î' => b'I',
-        'ô' | 'ö' | 'Ô' => b'O',
-        'ù' | 'û' | 'ü' | 'Û' => b'U',
-        '’' => b'\'',
         // À la place des crochets, le TRS-80 a des flèches.
         '[' => b'(',
         '\\' => b'/',
         ']' => b')',
-        _ => match c.to_ascii_uppercase() {
+        c => match c.to_ascii_uppercase() {
             upper @ ' '..='_' => upper as u8,
             _ => b'?',
         },
