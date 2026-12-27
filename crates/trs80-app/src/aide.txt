@@ -139,6 +139,19 @@ Tout change à chaque partie. Au titre, R redonne les mêmes
 souterrains, gauche et droite choisissent la difficulté.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
+- CASSE-CARREAUX
+Taper F2, choisir VERRE.CAS, ENTER, puis F3.
+Flèches  courir       P  pause     M  musique
+Espace   lancer la balle, ou lever la planche
+Échap    abandonner
+
+Un carreau se fend, puis casse ; ses éclats fendent ceux du
+dessous. Un pan qui ne tient plus à rien s'effondre d'un bloc.
+Lever la planche juste avant la balle la fait partir fort.
+24 éclats ramassés font une bâche, qui sauve la balle.
+Au titre, gauche et droite choisissent la verrière de départ.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
 - DERNIER RANG
 Taper F2, choisir RANG.CAS, ENTER, puis F3.
 

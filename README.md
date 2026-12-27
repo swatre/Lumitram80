@@ -18,7 +18,7 @@ On allume avec le bouton Power, on glisse une cassette dans le magnétophone, on
 - **L'écran :** effet de tube cathodique, blanc ou vert, avec un zoom.
 - **Le clavier :** AZERTY pris en charge, chaque touche donne le caractère attendu.
 - **Une aide complète** à l'écran, en français, avec la touche `F1`.
-- **Huit jeux originaux offerts :** LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES et DERNIER RANG, un jeu d'échecs.
+- **Neuf jeux originaux offerts :** LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX et DERNIER RANG, un jeu d'échecs.
 
 | Écrire en BASIC | Dessiner, en phosphore vert |
 |---|---|
@@ -172,6 +172,18 @@ C'est un jeu dans l'esprit des explorations de souterrains des années 80, avec 
 
 Lancer : `F2`, `OUBLI.CAS`, `ENTER`, `F3`. Flèches pour marcher et frapper, `Entrée` pour ouvrir le sac, `1` à `6` pour se servir d'un objet, `Espace` pour descendre ou lancer un couteau, `A` pour attendre, `E` pour rejoindre l'escalier déjà vu, `M` pour la musique, `Échap` pour abandonner. Au titre, gauche et droite choisissent la difficulté.
 
+## CASSE-CARREAUX
+
+![Une partie de CASSE-CARREAUX : un vitrier et son apprenti renvoient une balle vers une verrière avec leur planche](docs/images/verre.gif)
+
+Un vitrier n'a plus d'ouvrage : la nuit, il va casser les carreaux de la ville. Son apprenti et lui courent sous les verrières avec une planche, qui renvoie la balle.
+
+Un carreau se fend, puis casse, et ses éclats fendent ceux du dessous. Un pan qui ne tient plus à rien s'effondre d'un bloc : mieux vaut couper l'attache d'un lustre que casser ses carreaux un à un. Le fer ne casse pas, et porte ce qui l'entoure. Un concurrent descend au bout d'une corde pour reposer des vitres, des papillons de nuit dévient la balle, et les vitraux cachent des cadeaux : rallonge, mastic, diamant de vitrier, trois balles. Vingt-quatre éclats ramassés font une bâche, qui sauve la balle une fois.
+
+C'est un jeu d'adresse dans l'esprit des salles d'arcade, avec ses propres règles, ses personnages, ses douze verrières, ses dessins et sa musique. Il est écrit en assembleur Z80 et tourne à la vitesse d'origine, 1,77 MHz, sur un Model I de 16 Ko. Il n'a pas encore été essayé sur une vraie machine.
+
+Lancer : `F2`, `VERRE.CAS`, `ENTER`, `F3`. Flèches pour courir, `Espace` pour lancer la balle, ou lever la planche au bon moment et frapper fort, `P` pour la pause, `M` pour la musique, `Échap` pour abandonner. Au titre, gauche et droite choisissent la verrière de départ : 1, 5 ou 9.
+
 ## DERNIER RANG
 
 ![Une partie de DERNIER RANG : l'échiquier, les derniers coups et la réflexion de la machine](docs/images/rang.gif)
@@ -186,7 +198,7 @@ Lancer : `F2`, `RANG.CAS`, `ENTER`, `F3`. Choisir une pièce puis sa case avec l
 
 Il demande 48 Ko. Il n'a pas été essayé sur une vraie machine, où il jouerait bien plus faiblement.
 
-Les huit jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
+Les neuf jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
 
 ## Limites connues
 
@@ -209,17 +221,17 @@ cargo run --release -p trs80-app
 | `crates/trs80-media` | Lecture et conversion des fichiers de programmes |
 | `crates/trs80-app` | La fenêtre, l'image et l'aide |
 | `crates/trs80-headless` | Version texte, pour les essais |
-| `jeux` | LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, DERNIER RANG et leur assembleur |
+| `jeux` | LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX, DERNIER RANG et leur assembleur |
 | `installer` | Fabrication des fichiers à distribuer |
 
 Le processeur réussit les 67 épreuves de zexdoc et les 67 de zexall, avec le nombre de cycles exact. `cargo test` vérifie le cœur de l'émulateur. Les essais qui demandent les ROM ou des programmes protégés ne sont pas publiés.
 
 ## Licence
 
-Lumitram 80, LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
+Lumitram 80, LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, CASSE-CARREAUX et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
 
 Les bibliothèques utilisées ont leurs propres licences, jointes à chaque version distribuée.
 
-L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les huit jeux ont été écrits avec l'aide de Claude.
+L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les neuf jeux ont été écrits avec l'aide de Claude.
 
 TRS-80 et Radio Shack sont des marques de leurs propriétaires. Ces noms ne servent ici qu'à dire quelle machine est imitée. Lumitram 80 est un projet indépendant, sans lien avec eux ni approuvé par eux.
