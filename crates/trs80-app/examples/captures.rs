@@ -108,6 +108,15 @@ fn main() -> Result<(), Box<dyn Error>> {
         sweep.capture(&format!("monte_{step:03}"), View::new(720, 560, true))?;
     }
 
+    // Les artificiers, joués de même.
+    let mut fireworks = studio(&roms);
+    fireworks.load("meche/meche.cas");
+    fireworks.run(140.0);
+    for step in 0..180 {
+        fireworks.run(4.0 * FRAME);
+        fireworks.capture(&format!("meche_{step:03}"), View::new(720, 560, true))?;
+    }
+
     // Le jeu d'échecs, joué lui aussi par sa démonstration.
     let mut chess = studio(&roms);
     chess.load("echecs/rang.cas");

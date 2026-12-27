@@ -18,7 +18,7 @@ def main():
             image.save(SORTIE / f"{nom}.jpg", quality=88, optimize=True, subsampling=0)
 
     # L'écran seul, en gris : les jeux n'ont pas d'autre couleur.
-    for prefixe, nom, duree in (("jeu", "nuee", 67), ("cale", "cale", 67), ("frotte", "frotte", 67), ("grisou", "grisou", 67), ("monte", "monte", 67), ("rang", "rang", 333)):
+    for prefixe, nom, duree in (("jeu", "nuee", 67), ("cale", "cale", 67), ("frotte", "frotte", 67), ("grisou", "grisou", 67), ("monte", "monte", 67), ("meche", "meche", 67), ("rang", "rang", 333)):
         vues = []
         for fichier in sorted(source.glob(f"{prefixe}_*.png")):
             with Image.open(fichier) as image:

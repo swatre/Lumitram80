@@ -1,6 +1,6 @@
 ﻿# Fabrique dans dist/ ce qui peut être partagé : aucune ROM, et pour seuls
-# jeux LA NUÉE, FOND DE CALE, DERNIER RANG, QUI S'Y FROTTE, GARE AU GRISOU
-# et MONTE-EN-L'AIR, écrits pour ce projet.
+# jeux LA NUÉE, FOND DE CALE, DERNIER RANG, QUI S'Y FROTTE, GARE AU GRISOU,
+# MONTE-EN-L'AIR et MÈCHE COURTE, écrits pour ce projet.
 #   Lumitram80-Setup.exe      l'installateur
 #   Lumitram80-portable.zip   le programme seul, à décompresser
 $ErrorActionPreference = 'Stop'
@@ -45,7 +45,7 @@ try {
         New-Item -ItemType Directory -Force "$modele\$dossier" | Out-Null
         Copy-Item "$PSScriptRoot\LISEZMOI.txt" "$modele\$dossier"   # un dossier vide ne serait pas dans le zip
     }
-    Copy-Item 'jeux\nuee\nuee.cas', 'jeux\cale\cale.cas', 'jeux\echecs\rang.cas', 'jeux\frotte\frotte.cas', 'jeux\grisou\grisou.cas', 'jeux\monte\monte.cas' "$modele\Cassettes"
+    Copy-Item 'jeux\nuee\nuee.cas', 'jeux\cale\cale.cas', 'jeux\echecs\rang.cas', 'jeux\frotte\frotte.cas', 'jeux\grisou\grisou.cas', 'jeux\monte\monte.cas', 'jeux\meche\meche.cas' "$modele\Cassettes"
     Copy-Item "$PSScriptRoot\LISEZMOI.txt" $modele
     Copy-Item "$licences\*" $modele
     Copy-Item $programme "$modele\Lumitram80.exe"

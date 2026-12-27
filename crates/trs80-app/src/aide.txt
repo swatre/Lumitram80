@@ -88,6 +88,19 @@ sauter et de grimper. Dans la dernière façade d'un quartier, il
 faut ramoner toutes les cheminées. Une vie tous les 5000 points.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
+- Un jeu fourni : MÈCHE COURTE
+Taper F2, choisir MECHE.CAS, ENTER, puis F3.
+Seul : flèches ; Espace ou ENTER pose un marron, qui éclate.
+À deux : flèches et ENTER, contre E S D F et Espace.
+P  pause     M  musique      Échap  abandonner
+
+Le dernier artificier debout gagne la place. Un marron barre le
+passage : garder une sortie. La poudre porte le feu, un baril
+saute, une caisse cache parfois du matériel. Après 90 secondes,
+le bouquet final tombe du ciel. Au titre, gauche et droite
+choisissent le jeu. À deux, trois manches gagnées suffisent.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
 - Un jeu fourni : DERNIER RANG
 Taper F2, choisir RANG.CAS, ENTER, puis F3.
 
