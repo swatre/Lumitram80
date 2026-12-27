@@ -99,6 +99,15 @@ fn main() -> Result<(), Box<dyn Error>> {
         mine.capture(&format!("grisou_{step:03}"), View::new(720, 560, true))?;
     }
 
+    // Le ramoneur, joué de même.
+    let mut sweep = studio(&roms);
+    sweep.load("monte/monte.cas");
+    sweep.run(132.0);
+    for step in 0..180 {
+        sweep.run(4.0 * FRAME);
+        sweep.capture(&format!("monte_{step:03}"), View::new(720, 560, true))?;
+    }
+
     // Le jeu d'échecs, joué lui aussi par sa démonstration.
     let mut chess = studio(&roms);
     chess.load("echecs/rang.cas");

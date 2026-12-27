@@ -76,6 +76,18 @@ du mineur, ou sous un choc. Dans une case vide, Espace + flèche
 pose un étai, qui retient tout. Une vie de plus tous les 5000.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
+- Un jeu fourni : MONTE-EN-L'AIR
+Taper F2, choisir MONTE.CAS, ENTER, puis F3.
+
+Flèches  marcher, grimper    Espace  sauter
+P  pause     M  musique      Échap  abandonner
+
+Poursuivre la pie jusqu'en haut. Sauter un pot, un chat ou un
+pigeon : 100 points. La brosse les balaie, mais elle empêche de
+sauter et de grimper. Dans la dernière façade d'un quartier, il
+faut ramoner toutes les cheminées. Une vie tous les 5000 points.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
 - Un jeu fourni : DERNIER RANG
 Taper F2, choisir RANG.CAS, ENTER, puis F3.
 

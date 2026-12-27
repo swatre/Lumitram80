@@ -1,7 +1,7 @@
 ﻿; Installateur de Lumitram 80, émulateur de TRS-80 Model I. Lancer creer.ps1, qui passe Version, Programme et Licences.
 ; Ne contient aucune ROM : elles sont protégées, chacun fournit les siennes. Les
-; seuls jeux sont LA NUÉE, FOND DE CALE, DERNIER RANG, QUI S'Y FROTTE et GARE AU
-; GRISOU, écrits pour ce projet.
+; seuls jeux sont LA NUÉE, FOND DE CALE, DERNIER RANG, QUI S'Y FROTTE, GARE AU
+; GRISOU et MONTE-EN-L'AIR, écrits pour ce projet.
 
 #define Nom "Lumitram 80"
 ; Noms avant la version 1.5.0, puis avant la 1.6.0.
@@ -61,6 +61,7 @@ Source: "..\jeux\cale\cale.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: 
 Source: "..\jeux\echecs\rang.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "..\jeux\frotte\frotte.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "..\jeux\grisou\grisou.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "..\jeux\monte\monte.cas"; DestDir: "{userdocs}\TRS-80\Cassettes"; Flags: onlyifdoesntexist uninsneveruninstall
 
 [Icons]
 Name: "{autoprograms}\{#Nom}"; Filename: "{app}\Lumitram80.exe"

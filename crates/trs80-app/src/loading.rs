@@ -24,7 +24,8 @@ enum Step {
     Reading {
         tape_start: usize,
         started: bool,
-        since: u64,
+        /// Cycle où la bande a été vue arrêtée.
+        stopped: Option<u64>,
     },
     /// Laisse finir la frappe de la commande de lancement.
     Starting,
@@ -78,21 +79,23 @@ impl Loading {
                 self.step = Step::Reading {
                     tape_start: machine.tape_position(),
                     started: false,
-                    since: 0,
+                    stopped: None,
                 };
                 Progress::Running
             }
             Step::Reading {
                 tape_start,
                 started,
-                since,
+                stopped,
             } => {
                 if !typed || machine.tape_motor() {
                     *started |= machine.tape_motor() && typed;
-                    *since = now;
+                    *stopped = None;
                     return Progress::Running;
                 }
-                // En lecture rapide, la bande peut défiler entre deux appels.
+                // En lecture rapide, la bande peut défiler entre deux appels, et la
+                // ROM n'a pas encore affiché son invite : l'attente part d'ici.
+                let stopped = *stopped.get_or_insert(now);
                 *started |= machine.tape_position() > *tape_start;
                 let start = match self.kind {
                     _ if !*started => None,
@@ -102,7 +105,7 @@ impl Loading {
                 if let Some(start) = start {
                     self.typing = AutoType::new(start, now);
                     self.step = Step::Starting;
-                } else if now > *since + seconds(3) {
+                } else if now > stopped + seconds(3) {
                     return Progress::Failed;
                 }
                 Progress::Running
