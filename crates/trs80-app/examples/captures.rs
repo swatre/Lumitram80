@@ -72,58 +72,34 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     }
 
-    // Le second jeu, joué par sa démonstration, qui commence après 2 minutes.
-    let mut cargo = studio(&roms);
-    cargo.load("cale/cale.cas");
-    cargo.run(145.0);
-    for step in 0..180 {
-        cargo.run(4.0 * FRAME);
-        cargo.capture(&format!("cale_{step:03}"), View::new(720, 560, true))?;
-    }
-
-    // Le hérisson, joué de même.
-    let mut hedgehog = studio(&roms);
-    hedgehog.load("frotte/frotte.cas");
-    hedgehog.run(145.0);
-    for step in 0..180 {
-        hedgehog.run(4.0 * FRAME);
-        hedgehog.capture(&format!("frotte_{step:03}"), View::new(720, 560, true))?;
-    }
-
-    // La mine, jouée de même.
-    let mut mine = studio(&roms);
-    mine.load("grisou/grisou.cas");
-    mine.run(154.5);
-    for step in 0..180 {
-        mine.run(4.0 * FRAME);
-        mine.capture(&format!("grisou_{step:03}"), View::new(720, 560, true))?;
-    }
-
-    // Le ramoneur, joué de même.
-    let mut sweep = studio(&roms);
-    sweep.load("monte/monte.cas");
-    sweep.run(132.0);
-    for step in 0..180 {
-        sweep.run(4.0 * FRAME);
-        sweep.capture(&format!("monte_{step:03}"), View::new(720, 560, true))?;
-    }
-
-    // Les artificiers, joués de même.
-    let mut fireworks = studio(&roms);
-    fireworks.load("meche/meche.cas");
-    fireworks.run(140.0);
-    for step in 0..180 {
-        fireworks.run(4.0 * FRAME);
-        fireworks.capture(&format!("meche_{step:03}"), View::new(720, 560, true))?;
-    }
-
-    // Le jeu d'échecs, joué lui aussi par sa démonstration.
-    let mut chess = studio(&roms);
-    chess.load("echecs/rang.cas");
-    chess.run(150.0);
-    for step in 0..60 {
-        chess.run(20.0 * FRAME);
-        chess.capture(&format!("rang_{step:03}"), View::new(720, 560, true))?;
+    // Les autres jeux, joués par leur démonstration, qui commence après
+    // 2 minutes. Quatre à la fois, pour ne pas y passer trois minutes.
+    // Cassette, nom des images, attente en secondes, images, pas de chacune.
+    let demos = [
+        ("cale/cale.cas", "cale", 145.0, 180, 4.0),
+        ("frotte/frotte.cas", "frotte", 145.0, 180, 4.0),
+        ("grisou/grisou.cas", "grisou", 154.5, 180, 4.0),
+        ("monte/monte.cas", "monte", 132.0, 180, 4.0),
+        ("meche/meche.cas", "meche", 140.0, 180, 4.0),
+        ("oubli/oubli.cas", "oubli", 134.0, 180, 4.0),
+        ("echecs/rang.cas", "rang", 150.0, 60, 20.0),
+    ];
+    for group in demos.chunks(4) {
+        std::thread::scope(|scope| {
+            for &(tape, name, wait, count, frames) in group {
+                let (studio, roms) = (&studio, &roms);
+                scope.spawn(move || {
+                    let mut demo = studio(roms);
+                    demo.load(tape);
+                    demo.run(wait);
+                    for step in 0..count {
+                        demo.run(frames * FRAME);
+                        demo.capture(&format!("{name}_{step:03}"), View::new(720, 560, true))
+                            .expect("image non écrite");
+                    }
+                });
+            }
+        });
     }
 
     let mut basic = studio(&roms);

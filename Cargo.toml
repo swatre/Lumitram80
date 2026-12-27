@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/trs80-core", "crates/trs80-headless", "crates/trs80-media", "crates/trs80-app"]
 
 [workspace.package]
-version = "1.13.0"
+version = "1.14.0"
 edition = "2021"
 license = "MIT"
 publish = false

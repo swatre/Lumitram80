@@ -18,7 +18,7 @@ On allume avec le bouton Power, on glisse une cassette dans le magnétophone, on
 - **L'écran :** effet de tube cathodique, blanc ou vert, avec un zoom.
 - **Le clavier :** AZERTY pris en charge, chaque touche donne le caractère attendu.
 - **Une aide complète** à l'écran, en français, avec la touche `F1`.
-- **Sept jeux originaux offerts :** LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE et DERNIER RANG, un jeu d'échecs.
+- **Huit jeux originaux offerts :** LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES et DERNIER RANG, un jeu d'échecs.
 
 | Écrire en BASIC | Dessiner, en phosphore vert |
 |---|---|
@@ -158,6 +158,20 @@ C'est un jeu dans l'esprit des années 80, avec ses propres personnages, ses pla
 
 Lancer : `F2`, `MECHE.CAS`, `ENTER`, `F3`. Seul : flèches pour marcher, `Espace` ou `Entrée` pour poser. À deux : flèches et `Entrée` contre `E` `S` `D` `F` et `Espace`. `P` pour la pause, `M` pour la musique, `Échap` pour abandonner. Au titre, gauche et droite choisissent le jeu.
 
+## LES OUBLIETTES
+
+![Une partie de LES OUBLIETTES : un prisonnier explore un souterrain à la lueur d'une chandelle](docs/images/oubli.gif)
+
+Neuf étages de souterrains, neuf prisonniers oubliés, une seule chandelle. À chaque étage, une clef cachée ouvre la grille d'un oublié, qui vous apprend son métier : le forgeron affûte votre arme, l'herboriste reconnaît les fioles, le portier connaît les plans. Tout en bas, le geôlier garde la dernière clef.
+
+La chandelle fond à chaque tour. Elle éclaire autour de vous et soigne vos blessures ; plus elle est courte, moins vous voyez. Rien ne bouge tant que vous ne bougez pas. Dix sortes de bêtes et de gardes rôdent ou dorment, et une bête surprise dans son sommeil souffre deux fois plus. Des fioles sans étiquette, des armes, des cottes et des pièges sont semés au hasard.
+
+Les souterrains sont tirés au sort à chaque partie, et la mort y est définitive. `R`, à la page de titre, redonne les mêmes. Trois niveaux de difficulté.
+
+C'est un jeu dans l'esprit des explorations de souterrains des années 80, avec ses propres règles, ses personnages, ses dessins et sa musique. Il est écrit en assembleur Z80 et tourne à la vitesse d'origine, 1,77 MHz, sur un Model I de 16 Ko. Il n'a pas encore été essayé sur une vraie machine.
+
+Lancer : `F2`, `OUBLI.CAS`, `ENTER`, `F3`. Flèches pour marcher et frapper, `Entrée` pour ouvrir le sac, `1` à `6` pour se servir d'un objet, `Espace` pour descendre ou lancer un couteau, `A` pour attendre, `E` pour rejoindre l'escalier déjà vu, `M` pour la musique, `Échap` pour abandonner. Au titre, gauche et droite choisissent la difficulté.
+
 ## DERNIER RANG
 
 ![Une partie de DERNIER RANG : l'échiquier, les derniers coups et la réflexion de la machine](docs/images/rang.gif)
@@ -172,7 +186,7 @@ Lancer : `F2`, `RANG.CAS`, `ENTER`, `F3`. Choisir une pièce puis sa case avec l
 
 Il demande 48 Ko. Il n'a pas été essayé sur une vraie machine, où il jouerait bien plus faiblement.
 
-Les sept jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
+Les huit jeux ont un mode démonstration : sans joueur, la machine joue seule au bout de deux minutes. Une touche l'arrête.
 
 ## Limites connues
 
@@ -195,17 +209,17 @@ cargo run --release -p trs80-app
 | `crates/trs80-media` | Lecture et conversion des fichiers de programmes |
 | `crates/trs80-app` | La fenêtre, l'image et l'aide |
 | `crates/trs80-headless` | Version texte, pour les essais |
-| `jeux` | LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, DERNIER RANG et leur assembleur |
+| `jeux` | LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES, DERNIER RANG et leur assembleur |
 | `installer` | Fabrication des fichiers à distribuer |
 
 Le processeur réussit les 67 épreuves de zexdoc et les 67 de zexall, avec le nombre de cycles exact. `cargo test` vérifie le cœur de l'émulateur. Les essais qui demandent les ROM ou des programmes protégés ne sont pas publiés.
 
 ## Licence
 
-Lumitram 80, LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
+Lumitram 80, LA NUÉE, FOND DE CALE, QUI S'Y FROTTE, GARE AU GRISOU, MONTE-EN-L'AIR, MÈCHE COURTE, LES OUBLIETTES et DERNIER RANG sont gratuits, sous [licence MIT](LICENSE.txt). Vous pouvez les utiliser, les modifier et les redistribuer, à condition de garder le texte de la licence. Ils sont fournis sans garantie. [DROITS.txt](DROITS.txt) précise ce que cette licence ne couvre pas.
 
 Les bibliothèques utilisées ont leurs propres licences, jointes à chaque version distribuée.
 
-L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les sept jeux ont été écrits avec l'aide de Claude.
+L'image de la machine et celles de la carte mère ont été créées avec ChatGPT. Le code Rust et les huit jeux ont été écrits avec l'aide de Claude.
 
 TRS-80 et Radio Shack sont des marques de leurs propriétaires. Ces noms ne servent ici qu'à dire quelle machine est imitée. Lumitram 80 est un projet indépendant, sans lien avec eux ni approuvé par eux.

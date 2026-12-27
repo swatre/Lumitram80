@@ -25,7 +25,32 @@ plus : le temps restant est affiché sous l'image.
 
 Trop long ? F4 accélère la cassette, même en plein chargement.
 
-- Un jeu fourni : LA NUÉE
+- Ce qui se clique sur l'image
+Power          allumer, éteindre
+REC à EJECT    les six touches du magnétophone
+3 boutons      luminosité, couleur, volume
+Écran          double-clic pour agrandir ou réduire
+Bandeau        chaque mot de la ligne du bas
+
+Dans une liste ou dans cette aide, un clic choisit une ligne
+et la molette fait défiler.
+
+Le clavier dessiné est un décor : il faut taper sur le vôtre.
+
+- Arrêter ou recommencer
+Échap          interrompre un programme BASIC (touche BREAK)
+F12            redémarrer la machine
+Power          éteindre
+
+Un jeu en langage machine ignore souvent BREAK : dans ce cas,
+utiliser F12.
+
+F12 et Power effacent la mémoire. Pour garder un programme,
+l'enregistrer d'abord : voir CASSETTES.
+
+= Les jeux fournis
+
+- LA NUÉE
 Taper F2, choisir NUEE.CAS, ENTER, puis F3. Le chargement
 demande une minute et demie à la vitesse d'époque.
 
@@ -39,7 +64,7 @@ Un canon de plus est offert à 1500 points.
 Garder F8 sur Z80 1.77MHZ, sinon le jeu va trop vite.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
-- Un jeu fourni : FOND DE CALE
+- FOND DE CALE
 Taper F2, choisir CALE.CAS, ENTER, puis F3.
 
 Gauche, droite  déplacer     Haut    tourner
@@ -52,7 +77,7 @@ de poids d'un côté, et les colis glissent vers ce côté.
 Arrimer un rang quand le navire est à plat compte double.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
-- Un jeu fourni : QUI S'Y FROTTE
+- QUI S'Y FROTTE
 Taper F2, choisir FROTTE.CAS, ENTER, puis F3.
 
 Flèches   se diriger         P      pause
@@ -64,7 +89,7 @@ une châtaigne, il pique : les bêtes fuient et valent 200, puis
 l'autre. Une vie de plus est offerte à 10000 points.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
-- Un jeu fourni : GARE AU GRISOU
+- GARE AU GRISOU
 Taper F2, choisir GRISOU.CAS, ENTER, puis F3.
 
 Flèches  avancer, creuser    Espace + flèche  sans avancer
@@ -76,7 +101,7 @@ du mineur, ou sous un choc. Dans une case vide, Espace + flèche
 pose un étai, qui retient tout. Une vie de plus tous les 5000.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
-- Un jeu fourni : MONTE-EN-L'AIR
+- MONTE-EN-L'AIR
 Taper F2, choisir MONTE.CAS, ENTER, puis F3.
 
 Flèches  marcher, grimper    Espace  sauter
@@ -88,7 +113,7 @@ sauter et de grimper. Dans la dernière façade d'un quartier, il
 faut ramoner toutes les cheminées. Une vie tous les 5000 points.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
-- Un jeu fourni : MÈCHE COURTE
+- MÈCHE COURTE
 Taper F2, choisir MECHE.CAS, ENTER, puis F3.
 Seul : flèches ; Espace ou ENTER pose un marron, qui éclate.
 À deux : flèches et ENTER, contre E S D F et Espace.
@@ -101,7 +126,20 @@ le bouquet final tombe du ciel. Au titre, gauche et droite
 choisissent le jeu. À deux, trois manches gagnées suffisent.
 Sans joueur, la machine joue seule au bout de 2 minutes.
 
-- Un jeu fourni : DERNIER RANG
+- LES OUBLIETTES
+Taper F2, choisir OUBLI.CAS, ENTER, puis F3.
+Flèches  marcher, frapper      ENTER  sac     1 à 6  s'en servir
+Espace  descendre ou lancer    A  attendre    E  escalier connu
+M  musique    Échap  abandonner
+
+À chaque étage, une clef ouvre la grille d'un prisonnier, qui
+apprend son métier. La chandelle fond à chaque tour ; elle
+éclaire et soigne. Une bête endormie souffre deux fois plus.
+Tout change à chaque partie. Au titre, R redonne les mêmes
+souterrains, gauche et droite choisissent la difficulté.
+Sans joueur, la machine joue seule au bout de 2 minutes.
+
+- DERNIER RANG
 Taper F2, choisir RANG.CAS, ENTER, puis F3.
 
 Un jeu d'échecs, en sept niveaux. La machine réfléchit au plus
@@ -125,29 +163,6 @@ Reprendre, même un autre jour, une fois le jeu chargé :
 2. Taper F2, choisir la partie, ENTER, puis F3.
 
 La partie revient avec tous ses coups, le niveau et votre camp.
-
-- Ce qui se clique sur l'image
-Power          allumer, éteindre
-REC à EJECT    les six touches du magnétophone
-3 boutons      luminosité, couleur, volume
-Écran          double-clic pour agrandir ou réduire
-Bandeau        chaque mot de la ligne du bas
-
-Dans une liste ou dans cette aide, un clic choisit une ligne
-et la molette fait défiler.
-
-Le clavier dessiné est un décor : il faut taper sur le vôtre.
-
-- Arrêter ou recommencer
-Échap          interrompre un programme BASIC (touche BREAK)
-F12            redémarrer la machine
-Power          éteindre
-
-Un jeu en langage machine ignore souvent BREAK : dans ce cas,
-utiliser F12.
-
-F12 et Power effacent la mémoire. Pour garder un programme,
-l'enregistrer d'abord : voir CASSETTES.
 
 = Cassettes
 

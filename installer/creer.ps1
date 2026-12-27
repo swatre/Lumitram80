@@ -45,7 +45,7 @@ try {
         New-Item -ItemType Directory -Force "$modele\$dossier" | Out-Null
         Copy-Item "$PSScriptRoot\LISEZMOI.txt" "$modele\$dossier"   # un dossier vide ne serait pas dans le zip
     }
-    Copy-Item 'jeux\nuee\nuee.cas', 'jeux\cale\cale.cas', 'jeux\echecs\rang.cas', 'jeux\frotte\frotte.cas', 'jeux\grisou\grisou.cas', 'jeux\monte\monte.cas', 'jeux\meche\meche.cas' "$modele\Cassettes"
+    Copy-Item 'jeux\nuee\nuee.cas', 'jeux\cale\cale.cas', 'jeux\echecs\rang.cas', 'jeux\frotte\frotte.cas', 'jeux\grisou\grisou.cas', 'jeux\monte\monte.cas', 'jeux\meche\meche.cas', 'jeux\oubli\oubli.cas' "$modele\Cassettes"
     Copy-Item "$PSScriptRoot\LISEZMOI.txt" $modele
     Copy-Item "$licences\*" $modele
     Copy-Item $programme "$modele\Lumitram80.exe"

@@ -5,7 +5,9 @@
 Crée jeu.cas (cassette SYSTEM, NOM sur 6 lettres au plus) et jeu.sym (adresses
 des étiquettes, pour les essais). Directives : ORG, EQU, DB, DW, DS, GFX (points
 dessinés avec X et .), SEMI (trois lignes de points, en caractères graphiques),
-REPT/ENDR, MACRO/ENDM, INCLUDE fichier, END entrée.
+REPT/ENDR, MACRO/ENDM, INCLUDE fichier, END entrée. TXT est un DB dont les paires
+de caractères fréquentes tiennent en un octet, à partir de 80H ; PAIRS pose la
+table de ces paires, deux octets chacune, qui peuvent être des paires à leur tour.
 """
 
 import re
@@ -56,6 +58,7 @@ class Assembler:
     def __init__(self):
         self.symbols, self.code, self.entry = {}, {}, None
         self.pc, self.scope, self.final = 0, "", False
+        self.pairs, self.packed = [], {}
 
     # ---- Expressions ----------------------------------------------------
 
@@ -289,6 +292,12 @@ class Assembler:
                     self.emit(arg[1:-1].encode("ascii"))
                 else:
                     self.emit([self.byte(arg)])
+        elif name == "TXT":
+            for arg in args:
+                self.emit(self.packed[arg[1:-1]] if arg[0] == '"' else [self.byte(arg)])
+        elif name == "PAIRS":
+            for pair in self.pairs:
+                self.emit(pair)
         elif name == "DW":
             for arg in args:
                 self.emit(self.word(arg))
@@ -308,6 +317,36 @@ class Assembler:
                 self.emit([0x80 + sum(1 << i for i, dot in enumerate(dots) if dot == "X")])
         else:
             self.emit(self.encode(name, args))
+
+    def pack(self, lines):
+        """Cherche les paires des textes TXT, la plus fréquente d'abord."""
+        texts = {}
+        for _, line in lines:
+            match = re.match(r"(?:\s*\.?[A-Za-z_]\w*:)?\s*TXT\s(.*)", line)
+            for arg in split(match[1]) if match else []:
+                if arg[0] == '"':
+                    texts[arg[1:-1]] = list(arg[1:-1].encode("ascii"))
+        while len(self.pairs) < 128:
+            counts = {}
+            for codes in texts.values():
+                last = None
+                for pair in zip(codes, codes[1:]):
+                    last = None if pair == last else pair   # AAA n'a qu'une paire AA
+                    if last:
+                        counts[pair] = counts.get(pair, 0) + 1
+            best = max(counts, key=lambda pair: (counts[pair], pair), default=None)
+            if best is None or counts[best] < 3:            # la table en coûte deux
+                break
+            code = 0x80 + len(self.pairs)
+            self.pairs.append(best)
+            for text, codes in texts.items():
+                packed, i = [], 0
+                while i < len(codes):
+                    double = tuple(codes[i:i + 2]) == best
+                    packed.append(code if double else codes[i])
+                    i += 1 + double
+                texts[text] = packed
+        self.packed = texts
 
     def exact(self, text):
         """Valeur d'un EQU, sans arrondi : les fréquences ont des décimales."""
@@ -331,6 +370,7 @@ class Assembler:
 
     def build(self, lines):
         lines = self.expand(lines)
+        self.pack(lines)
         for self.final in (False, True):
             self.pc, self.scope = 0, ""
             for number, line in lines:

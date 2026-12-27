@@ -27,6 +27,12 @@ labels = Assembler().assemble("ORG 5000h\nA1: jr .x\n.x: dw A1,.x\nREPT 2\n nop\
 assert bytes(labels.values()).hex() == "1800" + "0050" + "0250" + "0000" + "81"
 semi = Assembler().assemble('SEMI "X..X","XX..","...X"')
 assert bytes(semi.values()).hex() == "8da2"
+text = "LA PORTE, LA CLEF, LA GRILLE. LA PORTE."
+packed = Assembler()
+code = bytes(packed.assemble(f'TXT "{text}",0').values())
+def unpack(c):
+    return chr(c) if c < 0x80 else "".join(map(unpack, packed.pairs[c - 0x80]))
+assert len(code) < len(text) and "".join(map(unpack, code[:-1])) == text and code[-1] == 0
 tape = cassette({0x5000: 1, 0x5001: 2}, 0x5000, "ab")
 assert tape[256:] == b"\xA5\x55AB    \x3C\x02\x00\x50\x01\x02\x53\x78\x00\x50"
 print("assembleur : tout est juste")
